@@ -21,36 +21,45 @@ html {
   }
 }
 
-/* 브랜드 컬러 & 그라데이션 공통 클래스 (진남색 #1B326B & 소프트 블루 #5B7BF7 중심) */
+/* 브랜드 컬러 & 화사한 파스텔-비비드 그라데이션 공통 클래스 */
 .gradient-text {
-  background: linear-gradient(135deg, #1B326B 0%, #5B7BF7 100%);
+  background: linear-gradient(135deg, #5575F5 0%, #936DF7 52%, #EC64A8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #1B326B 0%, #5B7BF7 100%);
+  background: linear-gradient(135deg, #5575F5 0%, #936DF7 55%, #EC64A8 100%);
 }
 
 .gradient-bg-subtle {
-  background: linear-gradient(135deg, rgba(27, 50, 107, 0.05) 0%, rgba(91, 123, 247, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(85, 117, 245, 0.1) 0%, rgba(147, 109, 247, 0.1) 50%, rgba(236, 100, 168, 0.1) 100%);
 }
 
-/* 감성 애니메이션 (절제되고 자연스러운 움직임) */
+/* 감성 애니메이션 (생동감 있고 화사한 플로팅 & 반짝임) */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
 }
 
 @keyframes sparkle-rise {
-  0% { transform: translateY(8px) scale(0.7); opacity: 0; }
-  50% { transform: translateY(-6px) scale(1.15); opacity: 1; }
-  100% { transform: translateY(-20px) scale(0.8); opacity: 0; }
+  0% { transform: translateY(4px) scale(0.75); opacity: 0.35; }
+  50% { transform: translateY(-5px) scale(1.18); opacity: 1; }
+  100% { transform: translateY(4px) scale(0.75); opacity: 0.35; }
 }
 
 @keyframes pulse-slow {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.04); opacity: 1; }
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+
+@keyframes btnShimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.btn-shimmer-effect {
+  animation: btnShimmer 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes touchRipple {
@@ -65,31 +74,31 @@ html {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-float {
-  animation: float 4.5s ease-in-out infinite;
+  animation: float 4s ease-in-out infinite;
 }
-.sparkle-1 { animation: sparkle-rise 2.8s ease-in-out infinite; }
-.sparkle-2 { animation: sparkle-rise 3.4s ease-in-out infinite 1.2s; }
-.sparkle-3 { animation: sparkle-rise 3.1s ease-in-out infinite 0.6s; }
+.sparkle-1 { animation: sparkle-rise 2.6s ease-in-out infinite; }
+.sparkle-2 { animation: sparkle-rise 3.2s ease-in-out infinite 0.9s; }
+.sparkle-3 { animation: sparkle-rise 2.9s ease-in-out infinite 0.4s; }
 
-/* 감정 캡슐 미세하고 자연스러운 플로팅 애니메이션 */
+/* 감정 캡슐 생동감 있는 플로팅 애니메이션 */
 @keyframes floatCapsule1 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-3px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.5deg); }
 }
 
 @keyframes floatCapsule2 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6.5px) rotate(1.5deg); }
 }
 
 @keyframes floatCapsule3 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-3.5px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5.5px) rotate(-1deg); }
 }
 
 .anim-capsule-1 { animation: floatCapsule1 3.4s ease-in-out infinite; }

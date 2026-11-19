@@ -200,7 +200,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q2"
           data={q2Data}
-          themeColor="blue"
+          themeColor="purple"
           selectedOptionId={userSelections.q2?.id}
           onSelectOption={handleSelectQ2}
           onBack={handleBackToQ1}
@@ -220,7 +220,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q4"
           data={q4Data}
-          themeColor="blue"
+          themeColor="purple"
           selectedOptionId={userSelections.q4?.id}
           onSelectOption={handleSelectQ4}
           onBack={handleBackToQ3}

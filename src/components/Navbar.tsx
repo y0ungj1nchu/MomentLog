@@ -19,9 +19,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onReset }) => {
           <img
             src="/logo.png"
             alt="모먼트로그 로고"
-            className="w-9 h-9 rounded-xl object-contain shadow-xs border border-slate-100 group-hover:scale-105 transition-transform"
+            className="w-9 h-9 rounded-xl object-contain shadow-sm shadow-purple-100 group-hover:scale-105 transition-transform"
           />
-          <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1B326B]">모먼트로그</span>
+          <span className="text-xl sm:text-2xl font-black tracking-tight gradient-text">모먼트로그</span>
         </button>
       </div>
     </nav>
