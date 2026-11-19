@@ -91,19 +91,19 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
         </div>
 
         {/* 질문 카드 */}
-        <div className="question-card bg-white/95 backdrop-blur-md rounded-[1.5rem] min-[380px]:rounded-[1.8rem] sm:rounded-[2.2rem] p-4 min-[380px]:p-5 sm:p-6 shadow-[0_10px_28px_rgba(106,133,241,0.08)] border-2 border-white text-left flex-shrink-0">
-          <h2 className="text-[17px] min-[380px]:text-[18.5px] sm:text-[22px] font-black text-[#1E2548] leading-snug break-keep">
+        <div className="question-card bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4.5 min-[380px]:p-5.5 sm:p-6 shadow-[0_10px_28px_rgba(106,133,241,0.08)] border-2 border-white text-left flex-shrink-0">
+          <h2 className="text-[19px] min-[380px]:text-[21px] sm:text-[24px] font-black text-[#1E2548] leading-snug break-keep tracking-[-0.03em]">
             {data.title}
           </h2>
           {data.description && (
-            <p className="text-[12.5px] min-[380px]:text-[14px] sm:text-[15px] text-[#7A7E9A] mt-1 font-medium break-keep">
+            <p className="text-[13.5px] min-[380px]:text-[14.5px] sm:text-[15.5px] text-[#7A7E9A] mt-1.5 font-medium break-keep">
               {data.description}
             </p>
           )}
         </div>
 
         {/* 4지선다 선택지 버튼 리스트 (화사한 파스텔-비비드 원형 배지 & 무따옴표 클린 텍스트) */}
-        <div className="flex flex-col gap-2 min-[380px]:gap-2.5 sm:gap-3 w-full flex-1 justify-center">
+        <div className="flex flex-col gap-2.5 min-[380px]:gap-3 sm:gap-3.5 w-full flex-1 justify-center">
           {data.options.map((option) => {
             const isSelected = selectedId === option.id;
             return (
@@ -112,7 +112,7 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
                 type="button"
                 onClick={(e) => handleSelect(e, option)}
                 onTouchEnd={(e) => (e.currentTarget as HTMLButtonElement).blur()}
-                className={`question-opt-btn w-full p-3.5 min-[380px]:p-4 sm:p-4.5 rounded-2xl sm:rounded-[1.35rem] bg-white border-2 flex items-center justify-between text-left transition-all duration-150 relative cursor-pointer active:scale-[0.98] select-none outline-none focus:outline-none focus:ring-0 min-h-[4.15rem] min-[380px]:min-h-[4.55rem] sm:min-h-[5rem] ${
+                className={`question-opt-btn w-full p-4 min-[380px]:p-4.5 sm:p-5 rounded-2xl bg-white border-2 flex items-center justify-between text-left transition-all duration-150 relative cursor-pointer active:scale-[0.98] select-none outline-none focus:outline-none focus:ring-0 min-h-[4.35rem] min-[380px]:min-h-[4.75rem] sm:min-h-[5.15rem] ${
                   isSelected
                     ? isPurple
                       ? 'bg-[#FAF6FF] border-[#936DF7] ring-3 ring-[#936DF7]/25 shadow-[0_8px_22px_rgba(147,109,247,0.22)] z-10'
@@ -122,7 +122,7 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
                     : 'border-white shadow-[0_4px_14px_rgba(85,117,245,0.06)] option-hover-blue'
                 }`}
               >
-                <div className="flex items-center gap-3 min-[380px]:gap-4 relative z-10 w-full pr-1">
+                <div className="flex items-center gap-3.5 min-[380px]:gap-4 relative z-10 w-full pr-1">
                   <span
                     className={`flex-shrink-0 w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 sm:w-10 sm:h-10 rounded-full font-black flex items-center justify-center text-sm min-[380px]:text-[15px] sm:text-base transition-all ${
                       isSelected
@@ -135,7 +135,7 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
                     {option.label || option.id}
                   </span>
                   <p
-                    className={`text-[14.5px] min-[380px]:text-[16px] sm:text-[17.5px] leading-snug break-keep flex-1 ${
+                    className={`text-[15.5px] min-[380px]:text-[17px] sm:text-[18px] leading-snug break-keep tracking-[-0.02em] flex-1 ${
                       isSelected ? 'text-[#1E2548] font-bold' : 'text-gray-800 font-semibold'
                     }`}
                   >

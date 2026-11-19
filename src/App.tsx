@@ -122,9 +122,19 @@ export const App: React.FC = () => {
       q4: option,
       mbti: calculatedMbti,
     }));
-    setStep('main');
+    setStep('analyzing');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
+
+  useEffect(() => {
+    if (step === 'analyzing') {
+      const timer = setTimeout(() => {
+        setStep('main');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 1350);
+      return () => clearTimeout(timer);
+    }
+  }, [step]);
 
   const handleBackToLanding = () => {
     setUserSelections((prev) => ({ ...prev, q1: null }));
@@ -226,14 +236,41 @@ export const App: React.FC = () => {
           onBack={handleBackToQ3}
         />
       )}
+      {step === 'analyzing' && (
+        <section className="h-[100dvh] max-h-[100dvh] w-full flex flex-col items-center justify-center bg-gradient-to-b from-[#F5F3FF] via-[#FBF9FF] to-[#FFF2F8] px-6 fade-enter overflow-hidden select-none relative">
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-[#6A88F7]/30 via-[#B284F8]/30 to-[#F472B6]/25 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative z-10 w-full max-w-[360px] bg-white/90 backdrop-blur-xl rounded-[2.2rem] p-8 shadow-[0_20px_50px_rgba(124,77,255,0.14)] border-2 border-white flex flex-col items-center text-center">
+            <div className="relative w-24 h-24 mb-5 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border-4 border-purple-100 border-t-[#8B5CF6] border-r-[#EC4899] animate-spin" />
+              <img
+                src="/app_icon.png"
+                alt="분석 중"
+                className="w-16 h-16 object-contain rounded-2xl"
+              />
+            </div>
+            <span className="text-[11px] font-extrabold tracking-[0.18em] text-[#7C5DFA] uppercase mb-1.5">
+              AI MIND ANALYSIS
+            </span>
+            <h2 className="text-[20px] font-black text-[#1E2548] tracking-[-0.03em] leading-snug mb-2">
+              당신의 파랑새 유형을<br />정밀 분석하고 있어요
+            </h2>
+            <p className="text-[13px] text-[#6E6A94] font-medium mb-6">
+              선택한 4가지 응답 패턴과 심리 데이터를 매칭 중...
+            </p>
+            <div className="w-full h-2 bg-purple-100/80 rounded-full overflow-hidden p-0.5">
+              <div className="h-full w-full rounded-full gradient-bg animate-pulse" />
+            </div>
+          </div>
+        </section>
+      )}
       {step === 'main' && (
         <main className="fade-enter">
           <Navbar onReset={handleReset} />
           <ResultSection mbti={userSelections.mbti} />
           <BluebirdInfoSection />
-          <InstagramSection />
-          <FeaturesSection />
           <StatisticsSection />
+          <FeaturesSection />
+          <InstagramSection />
           <Footer onReset={handleReset} />
         </main>
       )}

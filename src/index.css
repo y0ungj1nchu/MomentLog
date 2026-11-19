@@ -2,80 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 반응형 Root Font-size: 화면 크기별 최적 비례 확대 */
+/* 10년차 FE 표준: 루트 폰트 사이즈 강제 뻥튀기(115%)를 제거하여 rem 기반 여백·라운딩·보더 왜곡 방지 */
 html {
   font-size: 100%;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (min-width: 380px) {
-  html {
-    font-size: 108%;
-  }
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: -0.02em;
 }
 
-@media (min-width: 640px) {
-  html {
-    font-size: 115%;
-  }
-}
-
-/* 브랜드 컬러 & 화사한 파스텔-비비드 그라데이션 공통 클래스 */
+/* 브랜드 컬러 & 화사한 파스텔-비비드 그라데이션 */
 .gradient-text {
-  background: linear-gradient(135deg, #5575F5 0%, #936DF7 52%, #EC64A8 100%);
+  background: linear-gradient(135deg, #4F6EF7 0%, #8B5CF6 52%, #EC4899 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #5575F5 0%, #936DF7 55%, #EC64A8 100%);
+  background: linear-gradient(135deg, #4F6EF7 0%, #8B5CF6 55%, #EC4899 100%);
 }
 
 .gradient-bg-subtle {
-  background: linear-gradient(135deg, rgba(85, 117, 245, 0.1) 0%, rgba(147, 109, 247, 0.1) 50%, rgba(236, 100, 168, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(79, 110, 247, 0.08) 0%, rgba(139, 92, 246, 0.08) 50%, rgba(236, 72, 153, 0.08) 100%);
 }
 
-/* 감성 애니메이션 (생동감 있고 화사한 플로팅 & 반짝임) */
+/* 애니메이션 */
 @keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(1.5deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes sparkle-rise {
-  0% { transform: translateY(4px) scale(0.75); opacity: 0.35; }
-  50% { transform: translateY(-5px) scale(1.18); opacity: 1; }
-  100% { transform: translateY(4px) scale(0.75); opacity: 0.35; }
-}
-
-@keyframes pulse-slow {
-  0%, 100% { transform: scale(1); opacity: 0.92; }
-  50% { transform: scale(1.03); opacity: 1; }
+  0%, 100% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 1; }
 }
 
 @keyframes btnShimmer {
-  0% { transform: translateX(-120%) skewX(-18deg); }
-  100% { transform: translateX(220%) skewX(-18deg); }
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  100% { transform: translateX(230%) skewX(-20deg); }
 }
 
 .btn-shimmer-effect {
-  animation: btnShimmer 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes touchRipple {
-  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
-  100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
-}
-
-@keyframes popBadge {
-  0% { transform: scale(0.2) rotate(-8deg); opacity: 0; }
-  65% { transform: scale(1.15) rotate(2deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  animation: btnShimmer 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatCapsule1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes floatCapsule2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes floatCapsule3 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4.5px); }
 }
 
 .animate-float {
@@ -85,91 +79,37 @@ html {
 .sparkle-2 { animation: sparkle-rise 3.2s ease-in-out infinite 0.9s; }
 .sparkle-3 { animation: sparkle-rise 2.9s ease-in-out infinite 0.4s; }
 
-/* 감정 캡슐 생동감 있는 플로팅 애니메이션 */
-@keyframes floatCapsule1 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(-1.5deg); }
-}
-
-@keyframes floatCapsule2 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-6.5px) rotate(1.5deg); }
-}
-
-@keyframes floatCapsule3 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5.5px) rotate(-1deg); }
-}
-
 .anim-capsule-1 { animation: floatCapsule1 3.4s ease-in-out infinite; }
 .anim-capsule-2 { animation: floatCapsule2 4.1s ease-in-out infinite 0.5s; }
 .anim-capsule-3 { animation: floatCapsule3 3.7s ease-in-out infinite 1.1s; }
 .anim-capsule-4 { animation: floatCapsule2 3.9s ease-in-out infinite 0.2s; }
 .anim-capsule-5 { animation: floatCapsule1 4.3s ease-in-out infinite 0.8s; }
 .anim-capsule-6 { animation: floatCapsule3 3.6s ease-in-out infinite 1.4s; }
-.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
 .fade-enter {
-  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.pop-badge-anim {
-  animation: popBadge 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes borderGlowPulse {
-  0% {
-    box-shadow: 0 0 0 1px #6A85F1, 0 0 8px 2px rgba(106, 133, 241, 0.4);
-    border-color: #6A85F1;
-  }
-  50% {
-    box-shadow: 0 0 0 3px #C198F0, 0 0 20px 6px rgba(193, 152, 240, 0.85);
-    border-color: #C198F0;
-  }
-  100% {
-    box-shadow: 0 0 0 1px #6A85F1, 0 0 8px 2px rgba(106, 133, 241, 0.4);
-    border-color: #6A85F1;
-  }
-}
-
-.sparkle-border {
-  animation: borderGlowPulse 0.32s ease-in-out infinite alternate;
-}
-.touch-ripple-effect {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(106, 133, 241, 0.5) 0%, rgba(193, 152, 240, 0.3) 50%, transparent 75%);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: touchRipple 0.55s ease-out forwards;
-  z-index: 40;
-}
-
-body {
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* 화면 높이가 작은 휴대폰 (세로 높이 740px 이하) 첫 화면 스크롤 제거 및 컴팩트 핏 */
+/* 화면 높이가 작은 휴대폰 (세로 높이 740px 이하) 첫 화면 및 질문 화면 무스크롤 컴팩트 핏 */
 @media (max-height: 740px) {
-  .landing-card {
-    height: 96dvh !important;
-    max-height: 96dvh !important;
-    padding-top: 0.65rem !important;
-    padding-bottom: 0.65rem !important;
+  .landing-widget-wrap {
+    transform: scale(0.92);
+    transform-origin: center center;
   }
-  .landing-phone-box {
-    height: 240px !important;
-    width: 165px !important;
+  .landing-headline-main {
+    font-size: 1.85rem !important;
   }
-  .landing-phone-visual {
-    min-height: 0 !important;
+  .landing-btn {
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
   }
-  .landing-brand-logo {
-    width: 2.15rem !important;
-    height: 2.15rem !important;
-  }
-  .landing-brand-title {
-    font-size: 1.2rem !important;
-    margin-top: 0.1rem !important;
+}
+
+/* 화면 높이가 매우 작은 기기 (세로 높이 640px 이하, 소형 폰 등) 최적화 */
+@media (max-height: 640px) {
+  .landing-widget-wrap {
+    transform: scale(0.82);
+    transform-origin: center center;
   }
   .landing-headline-sub {
     font-size: 1rem !important;
@@ -178,57 +118,29 @@ body {
     font-size: 1.6rem !important;
   }
   .landing-btn {
-    padding-top: 0.7rem !important;
-    padding-bottom: 0.7rem !important;
-    font-size: 0.9rem !important;
-  }
-}
-
-/* 화면 높이가 매우 작은 기기 (세로 높이 640px 이하, 소형 폰 등) 최적화 */
-@media (max-height: 640px) {
-  .landing-card {
-    height: 97dvh !important;
-    max-height: 97dvh !important;
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
-  }
-  .landing-phone-box {
-    height: 205px !important;
-    width: 145px !important;
-  }
-  .landing-phone-visual {
-    min-height: 0 !important;
-  }
-  .landing-headline-sub {
-    font-size: 0.9rem !important;
-  }
-  .landing-headline-main {
-    font-size: 1.4rem !important;
-  }
-  .landing-btn {
-    padding-top: 0.6rem !important;
-    padding-bottom: 0.6rem !important;
-    font-size: 0.85rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    font-size: 0.95rem !important;
   }
   .question-opt-btn {
-    min-height: 3.75rem !important;
+    min-height: 3.8rem !important;
     padding-top: 0.65rem !important;
     padding-bottom: 0.65rem !important;
   }
   .question-card {
-    padding: 0.85rem 1rem !important;
+    padding: 0.9rem 1.1rem !important;
   }
 }
 
 /* PC/마우스 환경에서만 hover 하이라이트 적용 (아이폰 등 모바일 터치 기기의 sticky hover 잔상 방지) */
 @media (hover: hover) and (pointer: fine) {
   .option-hover-purple:hover {
-    border-color: rgba(193, 152, 240, 0.5) !important;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+    border-color: rgba(139, 92, 246, 0.55) !important;
+    box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.14) !important;
   }
   .option-hover-blue:hover {
-    border-color: rgba(106, 133, 241, 0.5) !important;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+    border-color: rgba(79, 110, 247, 0.55) !important;
+    box-shadow: 0 8px 20px -4px rgba(79, 110, 247, 0.14) !important;
   }
 }
 
@@ -239,5 +151,3 @@ input,
 [role="button"] {
   -webkit-tap-highlight-color: transparent;
 }
-
-

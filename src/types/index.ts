@@ -1,4 +1,4 @@
-export type Step = 'landing' | 'q1' | 'q2' | 'q3' | 'q4' | 'main';
+export type Step = 'landing' | 'q1' | 'q2' | 'q3' | 'q4' | 'analyzing' | 'main';
 
 export interface MoodOption {
   id: 'A' | 'B' | 'C' | 'D';
