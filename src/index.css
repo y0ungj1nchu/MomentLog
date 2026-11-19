@@ -21,25 +21,25 @@ html {
   }
 }
 
-/* 그라데이션 공통 클래스 */
+/* 브랜드 컬러 & 그라데이션 공통 클래스 (진남색 #1B326B & 소프트 블루 #5B7BF7 중심) */
 .gradient-text {
-  background: linear-gradient(135deg, #6A85F1 0%, #C198F0 100%);
+  background: linear-gradient(135deg, #1B326B 0%, #5B7BF7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #6A85F1 0%, #C198F0 100%);
+  background: linear-gradient(135deg, #1B326B 0%, #5B7BF7 100%);
 }
 
 .gradient-bg-subtle {
-  background: linear-gradient(135deg, rgba(106, 133, 241, 0.08) 0%, rgba(193, 152, 240, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(27, 50, 107, 0.05) 0%, rgba(91, 123, 247, 0.08) 100%);
 }
 
-/* 감성 애니메이션 */
+/* 감성 애니메이션 (절제되고 자연스러운 움직임) */
 @keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.5deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes sparkle-rise {
@@ -65,31 +65,31 @@ html {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-float {
-  animation: float 4s ease-in-out infinite;
+  animation: float 4.5s ease-in-out infinite;
 }
 .sparkle-1 { animation: sparkle-rise 2.8s ease-in-out infinite; }
 .sparkle-2 { animation: sparkle-rise 3.4s ease-in-out infinite 1.2s; }
 .sparkle-3 { animation: sparkle-rise 3.1s ease-in-out infinite 0.6s; }
 
-/* 감정 캡슐 유기적 플로팅 애니메이션 */
+/* 감정 캡슐 미세하고 자연스러운 플로팅 애니메이션 */
 @keyframes floatCapsule1 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(-1.5deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
 }
 
 @keyframes floatCapsule2 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-7px) rotate(1.5deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes floatCapsule3 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(-1deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3.5px); }
 }
 
 .anim-capsule-1 { animation: floatCapsule1 3.4s ease-in-out infinite; }

@@ -33,31 +33,26 @@ export const StatisticsSection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white relative border-t border-gray-100">
+    <section className="py-16 md:py-24 bg-[#F7F9FC] relative border-t border-slate-200/60">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* 섹션 헤더 */}
-        <div className="text-center mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/80 text-[#1B326B] font-bold text-xs sm:text-sm mb-3.5 border border-blue-100 shadow-sm">
-            <span className="flex items-center justify-center w-5 h-5 rounded-full gradient-bg text-white shadow-sm">
-              <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>
-            <span>🌿 "나만 힘든 걸까?" 고민했던 당신에게</span>
-          </div>
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight break-keep">
+        <div className="text-center mb-10 sm:mb-14">
+          <span className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.18em] text-[#5B7BF7] uppercase mb-2.5">
+            DATA INSIGHT · 청년 심리 데이터
+          </span>
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E293B] tracking-tight break-keep">
             당신만 그런 것이 아닙니다.<br className="sm:hidden" />
             <span className="text-[#1B326B]"> 데이터로 보는 청년들의 심리 상태</span>
           </h3>
-          <p className="text-gray-500 text-xs sm:text-base mt-2.5 break-keep max-w-xl mx-auto font-medium">
+          <p className="text-slate-500 text-xs sm:text-base mt-2.5 break-keep max-w-xl mx-auto font-medium">
             지친 일상 속에서 방황하는 청년들의 진짜 목소리를 숫자로 확인해보세요
           </p>
         </div>
 
-        <div className="flex flex-col gap-6 sm:gap-8">
+        <div className="flex flex-col gap-5 sm:gap-6">
           
           {/* 차트 1: 직장인 퇴사증후군 픽토그램 */}
-          <div className="bg-[#F8F9FE] rounded-[2.5rem] p-7 sm:p-10 shadow-sm border border-gray-100 relative overflow-hidden group">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-slate-200/80 relative overflow-hidden group">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
               
               {/* 사람 픽토그램 영역 (10명 중 6명 진남색 #1B326B, 모바일 5명씩 2줄) */}
@@ -97,29 +92,29 @@ export const StatisticsSection: React.FC = () => {
 
               {/* 텍스트 영역 */}
               <div className="w-full md:w-1/2 text-center md:text-left">
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-1">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">
                   &lt;파랑새 증후군&gt;
                 </span>
-                <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight mb-3 break-keep">
-                  청년 10명 중 <span className="text-[#1B326B] font-black underline decoration-blue-300 decoration-wavy">6명(60%)</span>은<br />
-                  '<span className="gradient-text">파랑새 증후군</span>'을 겪는다
+                <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E293B] leading-tight mb-3 break-keep">
+                  청년 10명 중 <span className="text-[#1B326B] font-black">6명(60%)</span>은<br />
+                  '<span className="text-[#5B7BF7]">파랑새 증후군</span>'을 겪는다
                 </p>
-                <p className="text-xs text-gray-400 font-medium">출처: 취업포털 사람인 설문조사</p>
+                <p className="text-xs text-slate-400 font-medium">출처: 취업포털 사람인 설문조사</p>
               </div>
 
             </div>
           </div>
 
           {/* 하단 2열 그리드: 우울증 꺾은선 차트 & 파이 차트 */}
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
             
             {/* 차트 2: 청년기 우울증 환자 수 (자연스럽게 가로로 길고 완만한 2.1:1 랜드스케이프 차트) */}
-            <div className="bg-white rounded-[2.5rem] p-5 sm:p-8 shadow-md border border-gray-100 flex flex-col justify-between relative overflow-hidden">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-xs border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
               <div className="mb-2">
-                <h4 className="text-base sm:text-lg font-bold text-gray-900 mb-0.5 leading-snug break-keep">
+                <h4 className="text-base sm:text-lg font-bold text-[#1E293B] mb-0.5 leading-snug break-keep">
                   &lt;청년기(19~39세) 우울증 환자 수&gt;
                 </h4>
-                <p className="text-xs text-gray-400">자료: 건강보험심사평가원 / 단위: 명</p>
+                <p className="text-xs text-slate-400">자료: 건강보험심사평가원 / 단위: 명</p>
               </div>
 
               {/* 자체 고정밀 SVG Area Chart (가로로 길고 자연스러운 비례) */}
@@ -127,7 +122,7 @@ export const StatisticsSection: React.FC = () => {
                 {/* 툴팁 */}
                 {tooltip.visible && (
                   <div
-                    className="absolute z-30 bg-gray-900 text-white text-xs py-1.5 px-3 rounded-xl shadow-xl pointer-events-none transform -translate-x-1/2 transition-all duration-150"
+                    className="absolute z-30 bg-[#1E293B] text-white text-xs py-1.5 px-3 rounded-xl shadow-lg pointer-events-none transform -translate-x-1/2 transition-all duration-150"
                     style={{ left: `${tooltip.x}px`, top: `${tooltip.y}px` }}
                   >
                     <span className="font-bold">{tooltip.text}</span>
@@ -137,8 +132,8 @@ export const StatisticsSection: React.FC = () => {
                 <svg viewBox="0 0 420 200" className="w-full h-full overflow-visible">
                   <defs>
                     <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#C198F0" stopOpacity="0.55" />
-                      <stop offset="100%" stopColor="#C198F0" stopOpacity="0.02" />
+                      <stop offset="0%" stopColor="#5B7BF7" stopOpacity="0.28" />
+                      <stop offset="100%" stopColor="#5B7BF7" stopOpacity="0.01" />
                     </linearGradient>
                   </defs>
 
@@ -249,12 +244,12 @@ export const StatisticsSection: React.FC = () => {
             </div>
 
             {/* 차트 3: 정신건강 서비스 이용률 (단독 그래프 & 겹침 없는 텍스트 디자인) */}
-            <div className="bg-white rounded-[2.5rem] p-5 sm:p-8 shadow-md border border-gray-100 flex flex-col justify-between items-center text-center">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-xs border border-slate-200/80 flex flex-col justify-between items-center text-center">
               <div className="mb-2 w-full text-left sm:text-center">
-                <h4 className="text-base sm:text-lg font-bold text-gray-900 mb-0.5 leading-snug break-keep">
+                <h4 className="text-base sm:text-lg font-bold text-[#1E293B] mb-0.5 leading-snug break-keep">
                   &lt;우리나라 청년층 정신건강 서비스 이용률&gt;
                 </h4>
-                <p className="text-xs text-gray-400">자료: 보건복지부 (2024 제3회 국가건강검진위원회)</p>
+                <p className="text-xs text-slate-400">자료: 보건복지부 (2024 제3회 국가건강검진위원회)</p>
               </div>
 
               {/* 고대비 파이 차트 (단독 그래프: 문자 & 퍼센트 완벽 분리 및 최적의 폰트 위치) */}

@@ -179,7 +179,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen bg-[#F8F9FE] text-gray-800 font-sans selection:bg-[#C198F0] selection:text-white ${
+      className={`min-h-screen bg-[#F7F9FC] text-slate-800 font-sans selection:bg-[#5B7BF7] selection:text-white ${
         step !== 'main' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
       }`}
     >
@@ -200,7 +200,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q2"
           data={q2Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q2?.id}
           onSelectOption={handleSelectQ2}
           onBack={handleBackToQ1}
@@ -220,7 +220,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q4"
           data={q4Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q4?.id}
           onSelectOption={handleSelectQ4}
           onBack={handleBackToQ3}
