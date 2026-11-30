@@ -3,10 +3,10 @@ import { Step, MoodOption, QuestionData, QuestionOption, UserSelections } from '
 import { LandingStep } from './components/LandingStep';
 import { QuestionStep } from './components/QuestionStep';
 import { Navbar } from './components/Navbar';
-import { ResultSection } from './components/ResultSection';
+import { ResultSection, ResultDetailSection } from './components/ResultSection';
+import { CampusPartnerStep } from './components/CampusPartnerStep';
 import { BluebirdInfoSection } from './components/BluebirdInfoSection';
 import { InstagramSection } from './components/InstagramSection';
-import { FeaturesSection } from './components/FeaturesSection';
 import { StatisticsSection } from './components/StatisticsSection';
 import { Footer } from './components/Footer';
 
@@ -163,8 +163,10 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isQuestionStep = step === 'q1' || step === 'q2' || step === 'q3' || step === 'q4';
+
   useEffect(() => {
-    if (step !== 'main') {
+    if (isQuestionStep) {
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
     } else {
@@ -175,12 +177,12 @@ export const App: React.FC = () => {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
     };
-  }, [step]);
+  }, [isQuestionStep]);
 
   return (
     <div
-      className={`min-h-screen bg-[#F8F9FE] text-gray-800 font-sans selection:bg-[#C198F0] selection:text-white ${
-        step !== 'main' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
+      className={`min-h-screen bg-[#F4F8FF] text-[#191F28] font-sans selection:bg-[#DCEBFF] selection:text-[#191F28] ${
+        isQuestionStep ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
       }`}
     >
       {step === 'landing' && (
@@ -200,7 +202,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q2"
           data={q2Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q2?.id}
           onSelectOption={handleSelectQ2}
           onBack={handleBackToQ1}
@@ -220,7 +222,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q4"
           data={q4Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q4?.id}
           onSelectOption={handleSelectQ4}
           onBack={handleBackToQ3}
@@ -229,13 +231,27 @@ export const App: React.FC = () => {
       {step === 'main' && (
         <main className="fade-enter">
           <Navbar onReset={handleReset} />
-          <ResultSection mbti={userSelections.mbti} />
+          <ResultSection
+            mbti={userSelections.mbti}
+            onOpenCampus={() => {
+              setStep('campus');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
+          />
           <BluebirdInfoSection />
-          <InstagramSection />
-          <FeaturesSection />
+          <ResultDetailSection mbti={userSelections.mbti} />
           <StatisticsSection />
+          <InstagramSection />
           <Footer onReset={handleReset} />
         </main>
+      )}
+      {step === 'campus' && (
+        <CampusPartnerStep
+          onBackToResult={() => {
+            setStep('main');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
+        />
       )}
     </div>
   );

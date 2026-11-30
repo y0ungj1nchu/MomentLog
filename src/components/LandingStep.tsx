@@ -6,359 +6,363 @@ interface LandingStepProps {
   onSelectMood?: (option: MoodOption) => void;
 }
 
+/**
+ * 인디 잡지 표지 스타일의 '갈림길 앞의 파랑새' 단색 벡터 일러스트
+ * - 그라데이션, 광택, 그림 속 글자/표지판 문구 없음
+ * - 굵은 실루엣(#191F28), 코발트블루(#2558E8/#5BA1FF), 버터 옐로(#FFD23F), 따뜻한 크림색(#FBF7EE)
+ * - 익숙한 직선 길과 화면 밖으로 휘어져 나가는 노란 길 앞에서 호기심 어린 표정으로 한 발을 내미는 파랑새
+ */
+export const CrossroadsBluebirdPoster: React.FC<{ className?: string }> = ({ className = '' }) => {
+  return (
+    <div
+      className={`relative w-full rounded-[24px] bg-white border-[2.5px] border-[#191F28] overflow-hidden select-none ${className}`}
+    >
+      <svg
+        viewBox="0 0 560 420"
+        className="w-full h-full block"
+        role="img"
+        aria-label="익숙한 직선 길과 노란색으로 휘어지는 갈림길 앞에서 호기심 어린 표정으로 노란 길 쪽으로 한 발을 내미는 파랑새 일러스트"
+      >
+        {/* 배경: 맑고 깨끗한 화이트 스카이 단색 면 */}
+        <rect width="560" height="420" fill="#FFFFFF" />
+
+        {/* 배경 지평선/언덕의 단순하고 넓은 소프트 스카이 블루 단색 면 */}
+        <path
+          d="M -10 155 C 120 148, 250 152, 570 146 L 570 430 L -10 430 Z"
+          fill="#E8F2FF"
+        />
+        <path
+          d="M -10 155 C 120 148, 250 152, 570 146"
+          stroke="#191F28"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* 길 1: 익숙한 바닥이 직선으로 이어지는 길 (쿨 슬레이트 블루 그레이) */}
+        <path
+          d="M 118 425 L 176 151 L 246 151 L 274 425 Z"
+          fill="#D4E3FC"
+          stroke="#191F28"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+
+        {/* 직선 길 위의 단조로운 보도블록 결 (규칙적인 수평 단선) */}
+        <line x1="175" y1="182" x2="245" y2="182" stroke="#191F28" strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
+        <line x1="166" y1="222" x2="250" y2="222" stroke="#191F28" strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
+        <line x1="156" y1="268" x2="256" y2="268" stroke="#191F28" strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
+
+        {/* 길 2: 갈림길에서 오른쪽으로 크게 휘어져 화면 밖으로 이어지는 맑은 레몬 옐로 길 */}
+        <path
+          d="M 150 322 C 235 304, 325 256, 398 184 C 446 135, 502 108, 568 102 L 568 232 C 504 238, 456 266, 405 316 C 344 374, 286 404, 244 425 L 126 425 Z"
+          fill="#FFE066"
+        />
+
+        {/* 갈림길 외곽 굵은 잉크 실루엣 (살짝 불규칙한 핸드드론 느낌의 선) */}
+        {/* 노란 길 위쪽 경계선 (직선 길 우측 경계에서 갈라져 오른쪽 화면 밖으로 휘어짐) */}
+        <path
+          d="M 255 246 C 312 234, 362 204, 412 158 C 458 116, 510 104, 566 102"
+          stroke="#191F28"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+        {/* 노란 길 아래쪽 경계선 (오른쪽 화면 밖으로 이어짐) */}
+        <path
+          d="M 272 414 C 334 382, 382 340, 428 294 C 472 250, 518 236, 566 232"
+          stroke="#191F28"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* 노란 길 위의 리듬감 있는 곡선 흔적 (화살표나 글자 없이 길의 흐름만 강조) */}
+        <path
+          d="M 358 262 C 392 236, 426 202, 464 176"
+          stroke="#191F28"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="10 12"
+          fill="none"
+        />
+        <path
+          d="M 482 166 C 510 152, 536 146, 562 144"
+          stroke="#191F28"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* 갈림길 주변의 단순한 풀잎/조약돌 포인트 (단색 면과 굵은 선) */}
+        <ellipse cx="86" cy="336" rx="14" ry="8" fill="#D4E3FC" stroke="#191F28" strokeWidth="3.5" />
+        <ellipse cx="476" cy="348" rx="18" ry="9" fill="#D4E3FC" stroke="#191F28" strokeWidth="3.5" />
+        <circle cx="448" cy="360" r="5" fill="#191F28" />
+
+        {/* 주인공 파랑새 발밑의 단색 그림자 */}
+        <ellipse cx="242" cy="364" rx="76" ry="18" fill="#EACC48" />
+        <ellipse cx="212" cy="364" rx="46" ry="15" fill="#B8CEF0" />
+
+        {/* ============================================================
+            주인공 파랑새 (public/bluebird.jpg의 통통한 비율과 정수리 깃털, 크림색 배를 인디 잡지 단색 벡터로 재해석)
+            - 위치: 직선 길과 노란 길이 갈라지는 분기점
+            - 동작: 왼발은 기존 바닥에 딛고, 오른발은 노란 길 쪽으로 성큼 내딛는 순간
+            - 시선: 오른쪽으로 휘어지는 노란 길을 향해 고개를 살짝 기울인 호기심 가득한 표정
+           ============================================================ */}
+        <g transform="translate(10, -4)">
+          {/* 왼다리 (익숙한 길 쪽에 딛고 선 발) */}
+          <path
+            d="M 204 332 L 198 358"
+            stroke="#191F28"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 204 332 L 198 358"
+            stroke="#F07D3A"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          {/* 왼발 발가락 */}
+          <path
+            d="M 184 360 L 198 358 L 210 363 M 198 358 L 199 367"
+            stroke="#191F28"
+            strokeWidth="9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          <path
+            d="M 184 360 L 198 358 L 210 363 M 198 358 L 199 367"
+            stroke="#F07D3A"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+
+          {/* 오른다리 (노란색으로 휘어지는 길 위로 한 발짝 내미는 발!) */}
+          <path
+            d="M 252 328 L 278 344"
+            stroke="#191F28"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 252 328 L 278 344"
+            stroke="#F07D3A"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          {/* 오른발 발가락 (살짝 들려 노란 길 위를 향함) */}
+          <path
+            d="M 274 344 L 294 338 M 276 344 L 292 350 M 274 344 L 264 352"
+            stroke="#191F28"
+            strokeWidth="9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          <path
+            d="M 274 344 L 294 338 M 276 344 L 292 350 M 274 344 L 264 352"
+            stroke="#F07D3A"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+
+          {/* 꼬리깃 3갈래 (코발트 블루 단색 + 굵은 외곽선) */}
+          <path
+            d="M 152 266 C 118 244, 108 266, 134 282 C 110 278, 108 300, 138 298 C 118 304, 126 322, 156 308 Z"
+            fill="#2558E8"
+            stroke="#191F28"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+
+          {/* 뒤쪽(오른쪽) 날개 끝 — 호기심에 살짝 들썩인 자세 */}
+          <path
+            d="M 288 228 C 318 220, 326 248, 300 266 C 316 266, 314 284, 288 282 Z"
+            fill="#2558E8"
+            stroke="#191F28"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+
+          {/* 파랑새 통통한 몸통 & 머리 통합 실루엣 (밝은 세룰리안/스카이 블루 단색 면) */}
+          <path
+            d="M 226 116 C 278 114, 312 150, 308 198 C 306 218, 314 242, 308 274 C 300 316, 264 338, 222 338 C 174 338, 144 308, 148 262 C 150 232, 156 214, 156 192 C 156 144, 182 118, 226 116 Z"
+            fill="#66ADFF"
+            stroke="#191F28"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+
+          {/* 정수리 위 동글동글한 바보털/깃털 2개 (bluebird.jpg 시그니처 디테일) */}
+          <path
+            d="M 214 118 C 196 92, 224 80, 232 108 C 238 82, 266 92, 246 118 Z"
+            fill="#2558E8"
+            stroke="#191F28"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+
+          {/* 순백색 배 패치 */}
+          <path
+            d="M 206 244 C 206 220, 288 220, 294 266 C 298 306, 268 334, 234 334 C 204 334, 192 310, 198 274 C 200 262, 206 254, 206 244 Z"
+            fill="#FFFFFF"
+            stroke="#191F28"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          {/* 가슴 중앙의 귀여운 3단 물결 깃털 선 */}
+          <path
+            d="M 238 256 C 242 264, 250 264, 252 256 C 256 266, 266 266, 270 256"
+            stroke="#191F28"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+
+          {/* 앞쪽(왼쪽) 날개 (코발트 블루 단색 + 둥근 깃털 끝) */}
+          <path
+            d="M 176 226 C 148 232, 134 268, 152 292 C 142 302, 156 316, 174 306 C 170 318, 188 322, 204 304 C 222 282, 214 238, 194 228 C 188 225, 182 225, 176 226 Z"
+            fill="#2558E8"
+            stroke="#191F28"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+
+          {/* 호기심 가득한 얼굴 (오른쪽 노란 길을 향해 살짝 고개를 기울인 구도) */}
+          <g transform="rotate(-5 248 185)">
+            {/* 볼터치 (단색 코랄 원) */}
+            <ellipse cx="212" cy="198" rx="12" ry="7.5" fill="#F48C7F" />
+            <ellipse cx="296" cy="194" rx="9" ry="6.5" fill="#F48C7F" />
+
+            {/* 왼쪽 눈 (노란 길 쪽인 오른쪽을 바라보는 초롱초롱한 눈동자) */}
+            <circle cx="228" cy="178" r="13.5" fill="#FFFFFF" stroke="#191F28" strokeWidth="4" />
+            <circle cx="232" cy="177" r="8.5" fill="#191F28" />
+            <circle cx="235" cy="173" r="3" fill="#FFFFFF" />
+
+            {/* 오른쪽 눈 */}
+            <circle cx="284" cy="175" r="12" fill="#FFFFFF" stroke="#191F28" strokeWidth="4" />
+            <circle cx="287" cy="174" r="7.5" fill="#191F28" />
+            <circle cx="289.5" cy="170.5" r="2.6" fill="#FFFFFF" />
+
+            {/* 호기심에 살짝 올라간 눈썹 선 */}
+            <path d="M 216 158 C 224 152, 234 153, 240 158" stroke="#191F28" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+            <path d="M 276 155 C 283 150, 291 151, 296 156" stroke="#191F28" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+
+            {/* 통통하고 귀여운 주황색 부리 ('저쪽엔 뭐가 있지?' 하고 살짝 벌린 미소) */}
+            <path
+              d="M 252 184 C 258 176, 274 178, 278 187 C 274 194, 256 194, 252 184 Z"
+              fill="#F5923E"
+              stroke="#191F28"
+              strokeWidth="3.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 255 187 C 259 196, 271 196, 275 188 Z"
+              fill="#D96B27"
+              stroke="#191F28"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* 머리 오른쪽 위 호기심을 표현하는 핸드드론 잉크 선 3개 (글자나 기호 없이 순수 선 터치) */}
+          <line x1="322" y1="126" x2="336" y2="112" stroke="#191F28" strokeWidth="4" strokeLinecap="round" />
+          <line x1="334" y1="142" x2="352" y2="134" stroke="#191F28" strokeWidth="4" strokeLinecap="round" />
+          <line x1="336" y1="160" x2="354" y2="160" stroke="#191F28" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      </svg>
+    </div>
+  );
+};
+
 export const LandingStep: React.FC<LandingStepProps> = ({ onStart, onSelectMood }) => {
   const [isPressed, setIsPressed] = useState(false);
 
   const handleStart = () => {
     setIsPressed(true);
-
-    // 부드러운 탭 피드백 후 1단계 질문(q1)으로 전환
     setTimeout(() => {
       if (onStart) {
         onStart();
       } else if (onSelectMood) {
         onSelectMood({ id: 'A', name: '시작' });
       }
-    }, 240);
+    }, 150);
   };
 
   return (
-    <section className="h-[100dvh] max-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#F4F5FB] p-2 sm:p-4 fade-enter overflow-hidden relative select-none">
-      {/* 배경 장식 은은한 파스텔 광원 블러 */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] bg-gradient-to-br from-blue-200/35 via-purple-200/30 to-pink-200/25 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-100/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-10 right-10 w-64 h-64 bg-purple-100/30 rounded-full blur-3xl pointer-events-none" />
+    <section className="min-h-[100dvh] w-full bg-[#F4F8FF] text-[#191F28] flex items-center justify-center px-5 py-4 sm:px-8 sm:py-6 md:px-12 md:py-10 fade-enter overflow-y-auto">
+      {/*
+        - 모바일 세로(< md): 브랜드명 → 제목/설명 → 큰 그림 → 시작 버튼 순서로 한 화면에 수납 (작은 화면/확대 시 스크롤 허용)
+        - 태블릿/데스크톱 가로(>= md): 좁은 카드 폭 제한을 해제하고 좌측(브랜드·제목·설명·버튼) + 우측(화면 절반 크기의 일러스트) 2열 포스터 구성
+      */}
+      <div className="w-full max-w-[1120px] mx-auto flex flex-col md:grid md:grid-cols-12 md:gap-10 lg:gap-14 md:items-center justify-between min-h-[calc(100dvh-2rem)] md:min-h-0">
 
-      {/* 스마트폰 목업 형태의 메인 랜딩 포스터 카드 (화면 꽉 채움 & 무스크롤) */}
-      <div className="landing-card relative h-[96dvh] max-h-[880px] w-full max-w-[420px] rounded-[2rem] sm:rounded-[2.8rem] p-3 min-[380px]:p-4 sm:p-5 shadow-2xl border-[3px] sm:border-4 border-white bg-gradient-to-b from-[#FAF8FF] via-[#FDF9FF] to-[#FFF5FA] flex flex-col justify-between overflow-hidden select-none">
-        
-        {/* 좌측 하단 장식용 리본 루프 라인 SVG */}
-        <svg
-          className="absolute -bottom-4 -left-6 w-28 h-28 pointer-events-none opacity-50 overflow-visible"
-          viewBox="0 0 100 100"
-          fill="none"
-        >
-          <path
-            d="M 10 90 C 20 60, 45 40, 35 25 C 25 10, 5 35, 20 55 C 35 75, 75 80, 95 65"
-            stroke="#C4B5FD"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        {/* 1. 상단 브랜딩 & 로고 영역 */}
-        <div className="flex flex-col items-center text-center pt-1 sm:pt-2 relative z-10">
-          
-          {/* 모먼트로그 공식 심볼 마크 SVG */}
-          <div className="landing-brand-logo relative w-11 h-11 min-[380px]:w-12 min-[380px]:h-12 sm:w-14 sm:h-14 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
-              <defs>
-                <linearGradient id="logoSymbolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#5575F5" />
-                  <stop offset="50%" stopColor="#936DF7" />
-                  <stop offset="100%" stopColor="#ED62A8" />
-                </linearGradient>
-              </defs>
-
-              {/* 우측 상단 반짝이는 별빛 */}
-              <g transform="translate(68, 12)">
-                <path
-                  d="M 6 0 Q 6 6 12 6 Q 6 6 6 12 Q 6 6 0 6 Q 6 6 6 0 Z"
-                  fill="#ED62A8"
-                />
-                <circle cx="15" cy="2" r="1.5" fill="#ED62A8" />
-              </g>
-
-              {/* 시계/말풍선 외곽 라인 */}
-              <path
-                d="M 28 72 C 16 60 18 36 30 24 C 42 14 58 14 70 24 C 82 36 84 60 72 72"
-                stroke="url(#logoSymbolGrad)"
-                strokeWidth="5"
-                strokeLinecap="round"
-                fill="none"
-              />
-
-              {/* 하단 펼쳐진 책 라인 */}
-              <path
-                d="M 25 76 C 35 68 44 70 50 75 C 56 70 65 68 75 76"
-                stroke="url(#logoSymbolGrad)"
-                strokeWidth="5"
-                strokeLinecap="round"
-                fill="none"
-              />
-              <path
-                d="M 27 82 C 36 74 44 76 50 81 C 56 76 64 74 73 82"
-                stroke="url(#logoSymbolGrad)"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                fill="none"
-              />
-
-              {/* 시계 바늘 (L자 10:10 각도) */}
-              <path
-                d="M 48 34 L 48 48 L 59 44"
-                stroke="#8B5CF6"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-
-              {/* 시계 내부 우측 3개의 도트 */}
-              <circle cx="68" cy="42" r="2.2" fill="#A855F7" />
-              <circle cx="67" cy="54" r="2.2" fill="#C084FC" />
-              <circle cx="58" cy="62" r="2.2" fill="#E879F9" />
-            </svg>
+        {/* 좌측 컬럼 (모바일에서는 상단: 브랜드명 + 제목 + 설명) */}
+        <div className="md:col-span-5 flex flex-col justify-center text-left">
+          {/* 1. 브랜드명 */}
+          <div className="flex items-center gap-2 mb-3 sm:mb-4 md:mb-6">
+            <img
+              src="/logo.png"
+              alt="모먼트로그"
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded-md object-contain"
+            />
+            <span className="text-[15px] sm:text-[16px] font-extrabold text-[#191F28] tracking-tight">
+              모먼트로그
+            </span>
           </div>
 
-          {/* 브랜드 타이포그래피 */}
-          <h2 className="landing-brand-title text-xl min-[380px]:text-2xl sm:text-[1.65rem] font-black text-[#1E293B] tracking-tight mt-0.5 sm:mt-1">
-            모먼트로그
-          </h2>
-          <span className="text-[9px] min-[380px]:text-[10px] font-bold text-gray-400 tracking-[0.28em] uppercase -mt-0.5">
-            M O M E N T L O G
-          </span>
-          <p className="text-[10px] min-[380px]:text-[11px] sm:text-xs font-medium text-gray-500 tracking-tight mt-0.5">
-            순간을 기록하고, 나를 이해하는 시간
+          {/* 2. 제목 & 짧은 설명 */}
+          <h1 className="text-[32px] min-[380px]:text-[36px] sm:text-[42px] md:text-[46px] lg:text-[52px] font-black text-[#191F28] tracking-[-0.04em] leading-[1.16] break-keep">
+            계속 갈까?<br />
+            다른 길로 갈까?
+          </h1>
+
+          <p className="text-[15px] sm:text-[16px] md:text-[18px] text-[#4E5968] font-semibold mt-2.5 sm:mt-3.5 leading-relaxed break-keep">
+            질문 4개로 지금 내가 바라는 변화를 찾아봐요.
           </p>
-        </div>
 
-        {/* 2. 메인 헤드라인 카피 */}
-        <div className="text-center my-1 sm:my-2 relative z-10 flex flex-col items-center">
-          <h3 className="landing-headline-sub text-lg min-[360px]:text-xl sm:text-2xl md:text-[1.7rem] font-extrabold text-[#1E293B] tracking-tight">
-            나도 몰랐던 내 마음,
-          </h3>
-
-          <div className="relative inline-block mt-0.5">
-            <h1 className="landing-headline-main text-2xl min-[360px]:text-3xl min-[400px]:text-[2.25rem] sm:text-4xl md:text-[2.6rem] font-black tracking-tight">
-              <span className="bg-gradient-to-r from-[#4F75FF] via-[#7C4DFF] to-[#F43F9E] bg-clip-text text-transparent">
-                AI는 알아볼까?
-              </span>
-            </h1>
-
-            {/* AI는 알아볼까? 하단 손그림 물결 언더라인 SVG */}
-            <svg
-              className="w-full h-2.5 sm:h-3 -mt-0.5 sm:-mt-1 overflow-visible"
-              viewBox="0 0 200 12"
-              fill="none"
+          {/* 태블릿/데스크톱(md 이상) 전용 시작 버튼: 왼쪽 텍스트 아래에 배치되어 오른쪽 그림과 경쟁하지 않음 */}
+          <div className="hidden md:block mt-8 lg:mt-10">
+            <button
+              type="button"
+              onClick={handleStart}
+              className={`w-full max-w-[320px] py-4 px-7 rounded-[16px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[18px] border-[2.5px] border-[#191F28] shadow-[4px_4px_0px_#191F28] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#191F28] transition-all cursor-pointer flex items-center justify-between ${
+                isPressed ? 'translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_#191F28]' : ''
+              }`}
             >
-              <path
-                d="M 5 6 Q 50 1 100 6 T 195 6"
-                stroke="url(#underlineGrad)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient id="underlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#818CF8" />
-                  <stop offset="50%" stopColor="#C084FC" />
-                  <stop offset="100%" stopColor="#F472B6" />
-                </linearGradient>
-              </defs>
-            </svg>
+              <span>내 파랑새 찾기</span>
+              <span aria-hidden="true" className="text-[20px] leading-none">→</span>
+            </button>
           </div>
         </div>
 
-        {/* 3. 중앙 비주얼: 스마트폰 + 귀여운 캐릭터 + 6대 감정 플로팅 캡슐 */}
-        <div className="landing-phone-visual relative w-full flex-1 flex items-center justify-center my-0.5 min-h-0">
-          
-          {/* 스마트폰 및 말풍선 통합 래퍼 (말풍선들이 사각형 경계에 자연스럽게 걸치도록 기준 컨테이너 역할) */}
-          <div className="landing-phone-box relative w-[175px] min-[360px]:w-[195px] min-[400px]:w-[215px] sm:w-[230px] h-[270px] min-[360px]:h-[305px] min-[400px]:h-[335px] sm:h-[370px]">
-
-            {/* 중앙 스마트폰 디바이스 프레임 (세로로 긴 슬림 비율) */}
-            <div className="w-full h-full rounded-[2rem] sm:rounded-[2.7rem] border-[4px] sm:border-[6px] border-white shadow-xl shadow-purple-900/10 bg-gradient-to-b from-white via-[#FAF5FF]/80 to-[#EFF6FF]/70 backdrop-blur-md flex flex-col items-center pt-3 sm:pt-4 overflow-hidden relative z-10">
-              
-              {/* 폰 상단 미니 로고 & 인사말 */}
-              <div className="flex flex-col items-center text-center">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 opacity-85">
-                  <svg viewBox="0 0 100 100" className="w-full h-full">
-                    <path
-                      d="M 28 72 C 16 60 18 36 30 24 C 42 14 58 14 70 24 C 82 36 84 60 72 72"
-                      stroke="#936DF7"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      d="M 25 76 C 35 68 44 70 50 75 C 56 70 65 68 75 76"
-                      stroke="#936DF7"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      d="M 48 34 L 48 48 L 59 44"
-                      stroke="#936DF7"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </div>
-                <p className="text-[9px] min-[360px]:text-[10px] sm:text-[11px] text-gray-400 font-medium mt-0.5 leading-tight">
-                  오늘도<br />수고했어요 :)
-                </p>
-              </div>
-
-              {/* 폰 하단에서 고개를 빼꼼 내민 귀여운 3D 젤리 캐릭터 */}
-              <div className="absolute -bottom-2 inset-x-0 flex justify-center items-end">
-                <div className="relative w-32 min-[360px]:w-36 sm:w-44 h-26 min-[360px]:h-28 sm:h-34">
-                  <svg viewBox="0 0 160 120" className="w-full h-full overflow-visible">
-                    <defs>
-                      {/* 캐릭터 3D 볼륨감 그라데이션 */}
-                      <linearGradient id="blobBodyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="35%" stopColor="#F5EDFF" />
-                        <stop offset="70%" stopColor="#E9D8FD" />
-                        <stop offset="100%" stopColor="#D6BCFA" />
-                      </linearGradient>
-                      <radialGradient id="blushGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#F472B6" stopOpacity="0.55" />
-                        <stop offset="100%" stopColor="#F472B6" stopOpacity="0" />
-                      </radialGradient>
-                    </defs>
-
-                    {/* 머리 위 즐거운 반짝임 방사선 3개 */}
-                    <line x1="62" y1="22" x2="55" y2="12" stroke="#60A5FA" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="80" y1="17" x2="80" y2="6" stroke="#818CF8" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="98" y1="22" x2="105" y2="12" stroke="#A78BFA" strokeWidth="3" strokeLinecap="round" />
-
-                    {/* 통통하고 둥근 젤리 몸통 */}
-                    <path
-                      d="M 25 105 C 25 38, 135 38, 135 105 Z"
-                      fill="url(#blobBodyGrad)"
-                      filter="drop-shadow(0 4px 10px rgba(168, 85, 247, 0.15))"
-                    />
-
-                    {/* 반짝이는 두 눈 (세로 타원형 캡슐 눈) */}
-                    <rect x="52" y="60" width="8.5" height="18" rx="4.25" fill="#1E293B" />
-                    <rect x="99.5" y="60" width="8.5" height="18" rx="4.25" fill="#1E293B" />
-
-                    {/* 눈동자 상단 하이라이트 빛망울 */}
-                    <circle cx="55" cy="64" r="2.2" fill="#FFFFFF" />
-                    <circle cx="102.5" cy="64" r="2.2" fill="#FFFFFF" />
-
-                    {/* 발그레한 볼터치 */}
-                    <circle cx="43" cy="74" r="8" fill="url(#blushGlow)" />
-                    <circle cx="117" cy="74" r="8" fill="url(#blushGlow)" />
-
-                    {/* 책상 위에 얹은 양 손(앞발) */}
-                    <ellipse cx="44" cy="98" rx="13" ry="8" fill="#FFFFFF" stroke="#EDE9FE" strokeWidth="2.5" />
-                    <ellipse cx="116" cy="98" rx="13" ry="8" fill="#FFFFFF" stroke="#EDE9FE" strokeWidth="2.5" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* 하단 화이트 책상/포그라운드 선반 */}
-              <div className="absolute -bottom-1 inset-x-0 h-5 sm:h-6 bg-white/95 border-t border-purple-50 shadow-sm" />
-            </div>
-
-            {/* 좌측 3대 감정 플로팅 캡슐 (사각형 좌측 경계선에 걸치도록 배치) */}
-            {/* 1. 행복한 ☺️ */}
-            <div className="absolute left-0 -translate-x-[46%] top-[12%] sm:top-[13%] z-20 pointer-events-none">
-              <div className="anim-capsule-1 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-purple-100/90 text-gray-700 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>행복한</span>
-                  <span className="text-xs sm:text-sm">☺️</span>
-                </div>
-              </div>
-            </div>
-
-            {/* 2. 지친... 😔 */}
-            <div className="absolute left-0 -translate-x-[50%] top-[42%] sm:top-[43%] z-20 pointer-events-none">
-              <div className="anim-capsule-2 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-blue-100/90 text-gray-600 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>지친...</span>
-                  <span className="text-xs sm:text-sm">😔</span>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. 설레는 💖 */}
-            <div className="absolute left-0 -translate-x-[42%] top-[70%] sm:top-[71%] z-20 pointer-events-none">
-              <div className="anim-capsule-3 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-pink-100/90 text-gray-700 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>설레는</span>
-                  <span className="text-xs sm:text-sm">💖</span>
-                </div>
-              </div>
-            </div>
-
-            {/* 우측 3대 감정 플로팅 캡슐 (사각형 우측 경계선에 걸치도록 배치) */}
-            {/* 4. 복잡한 🌀 */}
-            <div className="absolute right-0 translate-x-[46%] top-[18%] sm:top-[19%] z-20 pointer-events-none">
-              <div className="anim-capsule-4 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-purple-100/90 text-gray-700 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>복잡한</span>
-                  <span className="text-xs sm:text-sm">🌀</span>
-                </div>
-              </div>
-            </div>
-
-            {/* 5. 괜찮은 것 같아 🍃 */}
-            <div className="absolute right-0 translate-x-[48%] top-[46%] sm:top-[47%] z-20 pointer-events-none">
-              <div className="anim-capsule-5 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-emerald-100/90 text-gray-700 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>괜찮은 것 같아</span>
-                  <span className="text-xs sm:text-sm">🍃</span>
-                </div>
-              </div>
-            </div>
-
-            {/* 6. 조금 불안해 ☁️ */}
-            <div className="absolute right-0 translate-x-[44%] top-[72%] sm:top-[73%] z-20 pointer-events-none">
-              <div className="anim-capsule-6 pointer-events-auto">
-                <div className="bg-white/95 backdrop-blur-md px-2 min-[360px]:px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-md border border-slate-100/90 text-gray-600 text-[10px] min-[360px]:text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span>조금 불안해</span>
-                  <span className="text-xs sm:text-sm">☁️</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
+        {/* 우측 컬럼 (모바일에서는 중앙: 갈림길 앞의 파랑새 포스터 일러스트) */}
+        <div className="md:col-span-7 my-3 sm:my-4 md:my-0 w-full flex items-center justify-center">
+          <CrossroadsBluebirdPoster className="max-h-[44dvh] sm:max-h-[50dvh] md:max-h-none aspect-[4/3] w-full shadow-[6px_6px_0px_#191F28]" />
         </div>
 
-        {/* 4. 하단 액션 & 시작 버튼 영역 */}
-        <div className="w-full flex flex-col items-center pt-1 sm:pt-2 pb-1 sm:pb-0 relative z-20">
-          
-          {/* 지금, 여기서 잠깐 나를 돌아보는 시간 (버튼 위 1열 배치) */}
-          <div className="text-center mb-1.5 sm:mb-2.5 text-[11px] min-[360px]:text-xs sm:text-[13px] font-semibold text-[#64748B] tracking-tight flex items-center justify-center gap-1 select-none">
-            <span>지금 여기서 잠깐 나를 돌아보는 시간</span>
-            <span className="text-[#A855F7]">♥</span>
-          </div>
-
-          {/* 대형 시작 버튼 '지금, 내 마음 확인하기 →' */}
+        {/* 모바일(md 미만) 전용 시작 버튼: 브랜드명 → 제목 → 그림 → 시작 버튼 순서의 마지막 요소 */}
+        <div className="md:hidden w-full pt-1 pb-1">
           <button
             type="button"
             onClick={handleStart}
-            aria-label="지금, 내 마음 확인하기 시작"
-            className={`landing-btn w-full max-w-[360px] py-3 min-[360px]:py-3.5 sm:py-4 px-4 sm:px-6 rounded-full bg-gradient-to-r from-[#5B7BF7] via-[#8F65F6] to-[#EE59AB] text-white font-extrabold text-sm min-[360px]:text-base sm:text-lg shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/35 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 group ${
-              isPressed ? 'scale-95 ring-4 ring-[#8B5CF6]/50' : ''
+            className={`w-full py-4 px-6 rounded-[16px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[17px] border-[2.5px] border-[#191F28] shadow-[4px_4px_0px_#191F28] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#191F28] transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              isPressed ? 'translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_#191F28]' : ''
             }`}
           >
-            <span>지금, 내 마음 확인하기</span>
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            <span>내 파랑새 찾기</span>
+            <span aria-hidden="true" className="text-[19px] leading-none">→</span>
           </button>
-
-          {/* 개발 중 안내 문구 및 방사형 스파크 */}
-          <div className="text-center mt-2 sm:mt-2.5 text-[10px] min-[360px]:text-[11px] sm:text-xs text-gray-600 leading-snug">
-            <div className="flex items-center justify-center gap-1 font-medium">
-              <span className="text-[#818CF8] text-xs">✨</span>
-              <span>현재 개발 중인 서비스입니다.</span>
-            </div>
-            <div className="font-bold text-gray-800 mt-0.5">
-              여러분의 솔직한 의견이 필요해요!
-            </div>
-          </div>
-
-          {/* 스마트폰 홈 바 인디케이터 라인 */}
-          <div className="w-24 sm:w-28 h-1 bg-gray-300/80 rounded-full mx-auto mt-1.5 sm:mt-2.5 opacity-80" />
         </div>
 
       </div>
     </section>
   );
 };
-
