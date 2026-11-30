@@ -189,7 +189,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen bg-[#F7F9FC] text-slate-800 font-sans selection:bg-[#5B7BF7] selection:text-white ${
+      className={`min-h-screen bg-[#F2F4F6] text-[#191F28] font-sans selection:bg-[#3182F6] selection:text-white ${
         step !== 'main' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
       }`}
     >
@@ -210,7 +210,7 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q2"
           data={q2Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q2?.id}
           onSelectOption={handleSelectQ2}
           onBack={handleBackToQ1}
@@ -230,36 +230,32 @@ export const App: React.FC = () => {
         <QuestionStep
           key="q4"
           data={q4Data}
-          themeColor="purple"
+          themeColor="blue"
           selectedOptionId={userSelections.q4?.id}
           onSelectOption={handleSelectQ4}
           onBack={handleBackToQ3}
         />
       )}
       {step === 'analyzing' && (
-        <section className="h-[100dvh] max-h-[100dvh] w-full flex flex-col items-center justify-center bg-gradient-to-b from-[#F5F3FF] via-[#FBF9FF] to-[#FFF2F8] px-6 fade-enter overflow-hidden select-none relative">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-[#6A88F7]/30 via-[#B284F8]/30 to-[#F472B6]/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 w-full max-w-[360px] bg-white/90 backdrop-blur-xl rounded-[2.2rem] p-8 shadow-[0_20px_50px_rgba(124,77,255,0.14)] border-2 border-white flex flex-col items-center text-center">
-            <div className="relative w-24 h-24 mb-5 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-4 border-purple-100 border-t-[#8B5CF6] border-r-[#EC4899] animate-spin" />
+        <section className="h-[100dvh] max-h-[100dvh] w-full flex flex-col items-center justify-center bg-white px-6 fade-enter overflow-hidden select-none">
+          <div className="w-full max-w-[340px] flex flex-col items-center text-center">
+            <div className="relative w-24 h-24 mb-6 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border-[3px] border-[#F2F4F6] border-t-[#3182F6] animate-spin" />
               <img
-                src="/app_icon.png"
+                src="/bluebird.jpg"
                 alt="분석 중"
-                className="w-16 h-16 object-contain rounded-2xl"
+                className="w-18 h-18 object-cover rounded-full"
               />
             </div>
-            <span className="text-[11px] font-extrabold tracking-[0.18em] text-[#7C5DFA] uppercase mb-1.5">
-              AI MIND ANALYSIS
+            <span className="text-[13px] font-bold text-[#3182F6] mb-1.5">
+              성향 분석 중
             </span>
-            <h2 className="text-[20px] font-black text-[#1E2548] tracking-[-0.03em] leading-snug mb-2">
-              당신의 파랑새 유형을<br />정밀 분석하고 있어요
+            <h2 className="text-[22px] font-extrabold text-[#191F28] tracking-[-0.03em] leading-snug mb-2">
+              내 마음속 파랑새를<br />찾고 있어요
             </h2>
-            <p className="text-[13px] text-[#6E6A94] font-medium mb-6">
-              선택한 4가지 응답 패턴과 심리 데이터를 매칭 중...
+            <p className="text-[14px] text-[#8B95A1] font-medium">
+              선택한 답변과 심리 데이터를 비교하고 있습니다
             </p>
-            <div className="w-full h-2 bg-purple-100/80 rounded-full overflow-hidden p-0.5">
-              <div className="h-full w-full rounded-full gradient-bg animate-pulse" />
-            </div>
           </div>
         </section>
       )}
