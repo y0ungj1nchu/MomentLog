@@ -46,12 +46,12 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP' }) =
               <path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" />
             </svg>
 
-            {/* 공식 브랜드 그래픽 & 파랑새 심볼 엠블럼 */}
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-[#EEF2FF] via-[#F5F0FF] to-[#FDF2F8] border-2 border-white shadow-[0_12px_28px_rgba(139,92,246,0.15)] flex items-center justify-center mb-4 p-3 animate-float">
+            {/* 파랑새 3D 일러스트 엠블럼 */}
+            <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-[#E8ECFF] border-[3px] border-white shadow-[0_12px_28px_rgba(139,92,246,0.18)] flex items-center justify-center mb-4 overflow-hidden animate-float">
               <img
-                src="/app_icon.png"
-                alt="모먼트로그 파랑새 심볼"
-                className="w-full h-full object-contain select-none"
+                src="/bluebird.jpg"
+                alt="나만의 파랑새 3D 일러스트"
+                className="w-full h-full object-cover select-none pointer-events-none scale-[1.04]"
               />
             </div>
 
