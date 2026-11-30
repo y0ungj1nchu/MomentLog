@@ -16,7 +16,7 @@ body {
   -webkit-tap-highlight-color: transparent;
   letter-spacing: -0.025em;
   color: #191F28;
-  background-color: #F2F4F6;
+  background-color: #F4F8FF;
 }
 
 /* 기존 클래스 호환용 (그라데이션 제거 -> 솔리드 코발트 블루 #3182F6) */
@@ -32,10 +32,10 @@ body {
   background-color: #E8F3FF;
 }
 
-/* 절제된 페이드인 트랜지션 */
+/* 절제된 페이드인 트랜지션 (완료 후 transform: none으로 fixed 자손 컨테이닝 블록 왜곡 방지) */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 
 .fade-enter {
@@ -88,8 +88,8 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .option-hover-purple:hover,
   .option-hover-blue:hover {
-    border-color: #3182F6 !important;
-    background-color: #F9FBFF !important;
+    border-color: #191F28 !important;
+    background-color: #E8F2FF !important;
   }
 }
 

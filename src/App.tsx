@@ -3,10 +3,10 @@ import { Step, MoodOption, QuestionData, QuestionOption, UserSelections } from '
 import { LandingStep } from './components/LandingStep';
 import { QuestionStep } from './components/QuestionStep';
 import { Navbar } from './components/Navbar';
-import { ResultSection } from './components/ResultSection';
+import { ResultSection, ResultDetailSection } from './components/ResultSection';
+import { CampusPartnerStep } from './components/CampusPartnerStep';
 import { BluebirdInfoSection } from './components/BluebirdInfoSection';
 import { InstagramSection } from './components/InstagramSection';
-import { FeaturesSection } from './components/FeaturesSection';
 import { StatisticsSection } from './components/StatisticsSection';
 import { Footer } from './components/Footer';
 
@@ -122,19 +122,9 @@ export const App: React.FC = () => {
       q4: option,
       mbti: calculatedMbti,
     }));
-    setStep('analyzing');
+    setStep('main');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
-
-  useEffect(() => {
-    if (step === 'analyzing') {
-      const timer = setTimeout(() => {
-        setStep('main');
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }, 1350);
-      return () => clearTimeout(timer);
-    }
-  }, [step]);
 
   const handleBackToLanding = () => {
     setUserSelections((prev) => ({ ...prev, q1: null }));
@@ -173,8 +163,10 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isQuestionStep = step === 'q1' || step === 'q2' || step === 'q3' || step === 'q4';
+
   useEffect(() => {
-    if (step !== 'main') {
+    if (isQuestionStep) {
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
     } else {
@@ -185,12 +177,12 @@ export const App: React.FC = () => {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
     };
-  }, [step]);
+  }, [isQuestionStep]);
 
   return (
     <div
-      className={`min-h-screen bg-[#F2F4F6] text-[#191F28] font-sans selection:bg-[#3182F6] selection:text-white ${
-        step !== 'main' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
+      className={`min-h-screen bg-[#F4F8FF] text-[#191F28] font-sans selection:bg-[#DCEBFF] selection:text-[#191F28] ${
+        isQuestionStep ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
       }`}
     >
       {step === 'landing' && (
@@ -236,39 +228,30 @@ export const App: React.FC = () => {
           onBack={handleBackToQ3}
         />
       )}
-      {step === 'analyzing' && (
-        <section className="h-[100dvh] max-h-[100dvh] w-full flex flex-col items-center justify-center bg-white px-6 fade-enter overflow-hidden select-none">
-          <div className="w-full max-w-[340px] flex flex-col items-center text-center">
-            <div className="relative w-24 h-24 mb-6 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-[3px] border-[#F2F4F6] border-t-[#3182F6] animate-spin" />
-              <img
-                src="/bluebird.jpg"
-                alt="분석 중"
-                className="w-18 h-18 object-cover rounded-full"
-              />
-            </div>
-            <span className="text-[13px] font-bold text-[#3182F6] mb-1.5">
-              성향 분석 중
-            </span>
-            <h2 className="text-[22px] font-extrabold text-[#191F28] tracking-[-0.03em] leading-snug mb-2">
-              내 마음속 파랑새를<br />찾고 있어요
-            </h2>
-            <p className="text-[14px] text-[#8B95A1] font-medium">
-              선택한 답변과 심리 데이터를 비교하고 있습니다
-            </p>
-          </div>
-        </section>
-      )}
       {step === 'main' && (
         <main className="fade-enter">
           <Navbar onReset={handleReset} />
-          <ResultSection mbti={userSelections.mbti} />
+          <ResultSection
+            mbti={userSelections.mbti}
+            onOpenCampus={() => {
+              setStep('campus');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
+          />
           <BluebirdInfoSection />
+          <ResultDetailSection mbti={userSelections.mbti} />
           <StatisticsSection />
-          <FeaturesSection />
           <InstagramSection />
           <Footer onReset={handleReset} />
         </main>
+      )}
+      {step === 'campus' && (
+        <CampusPartnerStep
+          onBackToResult={() => {
+            setStep('main');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
+        />
       )}
     </div>
   );
