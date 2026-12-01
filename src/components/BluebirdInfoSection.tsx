@@ -36,19 +36,12 @@ export const BluebirdInfoSection: React.FC = () => {
               </div>
 
               {/* 1컷 일러스트: 집 안 새장 속의 파랑새 */}
-              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 180 100" className="w-full h-full" aria-hidden="true">
-                  <rect width="180" height="100" fill="#F4F8FF" />
-                  {/* 새장 아치 */}
-                  <path d="M 62 78 L 62 44 C 62 24, 118 24, 118 44 L 118 78 Z" fill="#FFFFFF" stroke="#191F28" strokeWidth="3.2" strokeLinejoin="round" />
-                  <line x1="90" y1="14" x2="90" y2="28" stroke="#191F28" strokeWidth="3.2" strokeLinecap="round" />
-                  <circle cx="90" cy="14" r="4" fill="#FFE066" stroke="#191F28" strokeWidth="2.5" />
-                  {/* 새장 안의 작은 파랑새 */}
-                  <circle cx="90" cy="56" r="13" fill="#66ADFF" stroke="#191F28" strokeWidth="3" />
-                  <circle cx="94" cy="53" r="2.2" fill="#191F28" />
-                  <path d="M 101 55 L 108 57 L 101 60 Z" fill="#F5923E" stroke="#191F28" strokeWidth="2" strokeLinejoin="round" />
-                  <rect x="54" y="76" width="72" height="7" rx="3.5" fill="#FFE066" stroke="#191F28" strokeWidth="2.8" />
-                </svg>
+              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 overflow-hidden">
+                <img
+                  src="/icons/story-birdcage.jpg"
+                  alt="동화 파랑새의 역설 일러스트"
+                  className="w-full h-full object-cover block select-none"
+                />
               </div>
 
               <h3 className="text-[17px] font-black text-[#191F28] mb-1 break-keep">
@@ -73,16 +66,12 @@ export const BluebirdInfoSection: React.FC = () => {
               </div>
 
               {/* 2컷 일러스트: 여러 갈래 이정표 */}
-              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 180 100" className="w-full h-full" aria-hidden="true">
-                  <rect width="180" height="100" fill="#F4F8FF" />
-                  <line x1="90" y1="18" x2="90" y2="86" stroke="#191F28" strokeWidth="4" strokeLinecap="round" />
-                  {/* 왼쪽 표지판 */}
-                  <path d="M 90 26 L 46 26 L 36 35 L 46 44 L 90 44 Z" fill="#FFE066" stroke="#191F28" strokeWidth="3" strokeLinejoin="round" />
-                  {/* 오른쪽 표지판 */}
-                  <path d="M 90 48 L 134 48 L 144 57 L 134 66 L 90 66 Z" fill="#2558E8" stroke="#191F28" strokeWidth="3" strokeLinejoin="round" />
-                  <circle cx="90" cy="18" r="4.5" fill="#191F28" />
-                </svg>
+              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 overflow-hidden">
+                <img
+                  src="/icons/story-crossroads.jpg"
+                  alt="끝없는 갈림길 기웃거리기 일러스트"
+                  className="w-full h-full object-cover block select-none"
+                />
               </div>
 
               <h3 className="text-[17px] font-black text-[#191F28] mb-1 break-keep">
@@ -107,16 +96,12 @@ export const BluebirdInfoSection: React.FC = () => {
               </div>
 
               {/* 3컷 일러스트: 지금 서 있는 땅에서 피어나는 노란 꽃 */}
-              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 180 100" className="w-full h-full" aria-hidden="true">
-                  <rect width="180" height="100" fill="#F4F8FF" />
-                  <path d="M 20 82 Q 90 70 160 82" stroke="#191F28" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-                  <line x1="90" y1="76" x2="90" y2="42" stroke="#191F28" strokeWidth="3.5" strokeLinecap="round" />
-                  <path d="M 90 62 C 74 62, 74 48, 90 52 Z" fill="#66ADFF" stroke="#191F28" strokeWidth="2.8" />
-                  <path d="M 90 58 C 106 58, 106 44, 90 48 Z" fill="#66ADFF" stroke="#191F28" strokeWidth="2.8" />
-                  <circle cx="90" cy="34" r="12" fill="#FFE066" stroke="#191F28" strokeWidth="3.2" />
-                  <circle cx="90" cy="34" r="4" fill="#191F28" />
-                </svg>
+              <div className="w-full h-28 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] mb-3.5 overflow-hidden">
+                <img
+                  src="/icons/story-bloom.jpg"
+                  alt="지금 딛고 선 땅에서 자라기 일러스트"
+                  className="w-full h-full object-cover block select-none"
+                />
               </div>
 
               <h3 className="text-[17px] font-black text-[#191F28] mb-1 break-keep">

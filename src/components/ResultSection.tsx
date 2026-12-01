@@ -203,19 +203,12 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
             </p>
           </div>
           {/* 말풍선 미니 일러스트 */}
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] bg-white border-2 border-[#191F28] flex-shrink-0 flex items-center justify-center">
-            <svg viewBox="0 0 64 64" className="w-11 h-11" aria-hidden="true">
-              <path
-                d="M 12 18 C 12 13, 16 10, 22 10 L 42 10 C 48 10, 52 13, 52 18 L 52 34 C 52 39, 48 42, 42 42 L 28 42 L 18 51 L 19 42 C 15 41, 12 38, 12 34 Z"
-                fill="#2558E8"
-                stroke="#191F28"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              />
-              <circle cx="24" cy="26" r="3" fill="#FFE066" />
-              <circle cx="32" cy="26" r="3" fill="#FFE066" />
-              <circle cx="40" cy="26" r="3" fill="#FFE066" />
-            </svg>
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+            <img
+              src="/icons/interview-chat.jpg"
+              alt="함께 이야기 나누기 일러스트"
+              className="w-full h-full object-cover block select-none"
+            />
           </div>
         </div>
 
@@ -248,14 +241,12 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
               </div>
               <div className="flex items-center gap-3.5">
                 {/* 일기장 & AI 대화 미니 일러스트 */}
-                <div className="w-13 h-13 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 flex items-center justify-center p-1.5">
-                  <svg viewBox="0 0 56 56" className="w-10 h-10" aria-hidden="true">
-                    <rect x="10" y="8" width="30" height="40" rx="5" fill="#66ADFF" stroke="#191F28" strokeWidth="3.2" />
-                    <rect x="16" y="15" width="18" height="10" rx="2" fill="#FFFFFF" stroke="#191F28" strokeWidth="2.5" />
-                    <line x1="16" y1="32" x2="32" y2="32" stroke="#191F28" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="16" y1="39" x2="26" y2="39" stroke="#191F28" strokeWidth="3" strokeLinecap="round" />
-                    <circle cx="40" cy="38" r="9" fill="#FFE066" stroke="#191F28" strokeWidth="3" />
-                  </svg>
+                <div className="w-14 h-14 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+                  <img
+                    src="/icons/feature-journal-ai.jpg"
+                    alt="속마음 기록 및 AI 대화 일러스트"
+                    className="w-full h-full object-cover block select-none"
+                  />
                 </div>
                 <div>
                   <h4 className="text-[16px] sm:text-[17px] font-black text-[#191F28] mb-1 break-keep leading-snug">
@@ -280,13 +271,12 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
               </div>
               <div className="flex items-center gap-3.5">
                 {/* 마음 처방 & 새싹 루틴 미니 일러스트 */}
-                <div className="w-13 h-13 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 flex items-center justify-center p-1.5">
-                  <svg viewBox="0 0 56 56" className="w-10 h-10" aria-hidden="true">
-                    <circle cx="28" cy="30" r="18" fill="#FFE066" stroke="#191F28" strokeWidth="3.2" />
-                    <path d="M 28 38 L 28 22" stroke="#191F28" strokeWidth="3.2" strokeLinecap="round" />
-                    <path d="M 28 28 C 20 28, 18 19, 26 19 C 28 19, 28 24, 28 28 Z" fill="#2558E8" stroke="#191F28" strokeWidth="2.8" strokeLinejoin="round" />
-                    <path d="M 28 25 C 36 25, 38 16, 30 16 C 28 16, 28 21, 28 25 Z" fill="#66ADFF" stroke="#191F28" strokeWidth="2.8" strokeLinejoin="round" />
-                  </svg>
+                <div className="w-14 h-14 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+                  <img
+                    src="/icons/feature-routine.jpg"
+                    alt="마음 처방 및 회복 루틴 일러스트"
+                    className="w-full h-full object-cover block select-none"
+                  />
                 </div>
                 <div>
                   <h4 className="text-[16px] sm:text-[17px] font-black text-[#191F28] mb-1 break-keep leading-snug">
@@ -342,55 +332,36 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
  */
 const ReportMiniArtwork: React.FC<{ variant: 'traits' | 'warning' | 'prescription' }> = ({ variant }) => {
   if (variant === 'traits') {
-    // 1. 호기심으로 눈이 반짝이는 파랑새 얼굴 일러스트
     return (
       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-        <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
-          <rect width="80" height="80" fill="#F4F8FF" />
-          <circle cx="40" cy="46" r="24" fill="#66ADFF" stroke="#191F28" strokeWidth="3.5" />
-          <path d="M 35 22 C 30 12, 40 10, 42 20 C 45 11, 53 14, 47 23 Z" fill="#2558E8" stroke="#191F28" strokeWidth="3" strokeLinejoin="round" />
-          <circle cx="33" cy="42" r="5" fill="#FFFFFF" stroke="#191F28" strokeWidth="2.8" />
-          <circle cx="34" cy="42" r="2.5" fill="#191F28" />
-          <circle cx="49" cy="42" r="5" fill="#FFFFFF" stroke="#191F28" strokeWidth="2.8" />
-          <circle cx="50" cy="42" r="2.5" fill="#191F28" />
-          <path d="M 38 48 L 46 48 L 42 54 Z" fill="#F5923E" stroke="#191F28" strokeWidth="2.8" strokeLinejoin="round" />
-          <path d="M 62 20 L 66 28 M 68 24 L 60 24" stroke="#FFE066" strokeWidth="3.5" strokeLinecap="round" />
-        </svg>
+        <img
+          src="/icons/report-traits.jpg"
+          alt="성향 특징 파랑새 일러스트"
+          className="w-full h-full object-cover block select-none"
+        />
       </div>
     );
   }
 
   if (variant === 'warning') {
-    // 2. 두 갈래 길 앞에서 땀 흘리며 망설이는 파랑새 일러스트
     return (
       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-        <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
-          <rect width="80" height="80" fill="#F4F8FF" />
-          {/* 두 갈래 화살표 길 */}
-          <path d="M 40 72 L 40 46 L 20 26" stroke="#191F28" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M 40 46 L 60 26" stroke="#2558E8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="40" cy="52" r="16" fill="#FFE066" stroke="#191F28" strokeWidth="3.5" />
-          <text x="40" y="58" textAnchor="middle" fontSize="18" fontWeight="900" fill="#191F28">!</text>
-        </svg>
+        <img
+          src="/icons/report-warning.jpg"
+          alt="파랑새 위험신호 일러스트"
+          className="w-full h-full object-cover block select-none"
+        />
       </div>
     );
   }
 
-  // 3. 노란 새싹과 함께 편안하게 숨 고르는 파랑새 처방 일러스트
   return (
     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-      <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
-        <rect width="80" height="80" fill="#FFFFFF" />
-        <path d="M 10 64 Q 40 56 70 64 L 70 80 L 10 80 Z" fill="#FFE066" stroke="#191F28" strokeWidth="3" />
-        <circle cx="36" cy="46" r="16" fill="#66ADFF" stroke="#191F28" strokeWidth="3.5" />
-        <path d="M 30 44 Q 33 41 36 44" stroke="#191F28" strokeWidth="2.8" strokeLinecap="round" fill="none" />
-        <path d="M 40 44 Q 43 41 46 44" stroke="#191F28" strokeWidth="2.8" strokeLinecap="round" fill="none" />
-        <path d="M 36 48 L 41 48 L 38.5 52 Z" fill="#F5923E" stroke="#191F28" strokeWidth="2.2" strokeLinejoin="round" />
-        {/* 옆에 돋아난 새싹 */}
-        <path d="M 58 58 L 58 40" stroke="#191F28" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M 58 46 C 50 46, 50 36, 58 38 Z" fill="#2558E8" stroke="#191F28" strokeWidth="2.5" />
-        <path d="M 58 43 C 66 43, 66 33, 58 35 Z" fill="#FFE066" stroke="#191F28" strokeWidth="2.5" />
-      </svg>
+      <img
+        src="/icons/report-prescription.jpg"
+        alt="마음 처방 파랑새 일러스트"
+        className="w-full h-full object-cover block select-none"
+      />
     </div>
   );
 };
