@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 
 interface CampusPartnerStepProps {
-  onBackToResult: () => void;
-  onResetToLanding?: () => void;
+  onBack: () => void;
+  onStartQuiz: () => void;
 }
 
 export interface PartnerUniversity {
@@ -56,7 +56,8 @@ const REGION_TABS: Array<{ key: '서울' | '부천' | '인천' | '경기·기타
 ];
 
 export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
-  onBackToResult,
+  onBack,
+  onStartQuiz,
 }) => {
   const [activeRegion, setActiveRegion] = useState<'서울' | '부천' | '인천' | '경기·기타'>('서울');
   const [searchQuery, setSearchQuery] = useState('');
@@ -72,18 +73,18 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
 
   return (
     <div className="min-h-screen bg-[#F4F8FF] text-[#191F28] fade-enter">
-      {/* 상단 고정 네비게이션 바: 내 결과로 돌아가기 */}
+      {/* 상단 고정 네비게이션 바: 첫 화면으로 돌아가기 */}
       <header className="sticky top-0 z-40 bg-[#F4F8FF]/95 backdrop-blur-md border-b-2 border-[#191F28]">
         <div className="max-w-[680px] mx-auto px-4 sm:px-6 h-15 flex items-center justify-between">
           <button
             type="button"
-            onClick={onBackToResult}
+            onClick={onBack}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8F2FF] border-2 border-[#191F28] shadow-[2px_2px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none text-[13px] sm:text-[14px] font-extrabold text-[#191F28] transition-all cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            <span>내 결과로 돌아가기</span>
+            <span>첫 화면으로</span>
           </button>
 
           <span className="text-[12px] sm:text-[13px] font-extrabold text-[#2558E8]">
@@ -137,8 +138,8 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
           </div>
         </div>
 
-        {/* 권역별 탭 & 모바일 2열 대학 리스트 카드 */}
-        <div className="bg-white rounded-[24px] p-6 sm:p-8 border-[2.5px] border-[#191F28] shadow-[6px_6px_0px_#191F28] text-left">
+        {/* 권역별 탭 & 모바일 2열 대학 리스트 카드 (아이폰에서도 글자가 깨지거나 넘치지 않도록 균일 너비 및 줄바꿈 처리) */}
+        <div className="bg-white rounded-[24px] p-4 sm:p-8 border-[2.5px] border-[#191F28] shadow-[6px_6px_0px_#191F28] text-left">
           {/* 검색 중이 아닐 때 4개 권역 탭 표시 (한 번에 5~13개씩만 깔끔하게 노출) */}
           {!trimmedQuery ? (
             <div className="mb-5">
@@ -196,23 +197,24 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
 
           {/* 모바일 2열(grid-cols-2), 태블릿/데스크톱 3열(sm:grid-cols-3) 그리드 */}
           {displayedUniversities.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
               {displayedUniversities.map((univ) => (
                 <button
                   key={univ.name}
                   type="button"
                   onClick={() => setSelectedUniv(univ)}
-                  className="group p-3.5 sm:p-4 rounded-[16px] bg-[#F4F8FF] hover:bg-[#E8F2FF] border-2 border-[#191F28] shadow-[2px_2px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all text-left flex flex-col justify-between cursor-pointer min-h-[78px]"
+                  className="group min-w-0 w-full overflow-hidden p-3 sm:p-4 rounded-[16px] bg-[#F4F8FF] hover:bg-[#E8F2FF] border-2 border-[#191F28] shadow-[2px_2px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all text-left flex flex-col justify-between cursor-pointer min-h-[82px]"
                 >
-                  <div className="flex items-center justify-between gap-1 w-full mb-1.5">
-                    <span className="text-[11px] font-extrabold text-[#2558E8] group-hover:text-[#191F28]">
+                  <div className="flex items-center justify-between gap-1 w-full mb-1.5 min-w-0">
+                    <span className="text-[11px] font-extrabold text-[#2558E8] group-hover:text-[#191F28] whitespace-nowrap flex-shrink-0">
                       {univ.region}
                     </span>
-                    <span className="text-[11px] font-bold text-[#191F28]/55 group-hover:text-[#191F28]">
-                      혜택 보기 →
+                    <span className="text-[10.5px] sm:text-[11px] font-bold text-[#191F28]/60 group-hover:text-[#191F28] whitespace-nowrap flex-shrink-0">
+                      <span className="hidden sm:inline">혜택 보기</span>
+                      <span className="sm:hidden">혜택</span> →
                     </span>
                   </div>
-                  <span className="text-[13.5px] sm:text-[14.5px] font-black text-[#191F28] leading-snug break-keep">
+                  <span className="block w-full text-[13px] min-[390px]:text-[13.5px] sm:text-[14.5px] font-black text-[#191F28] leading-[1.32] break-keep [overflow-wrap:anywhere]">
                     {univ.name}
                   </span>
                 </button>
@@ -230,14 +232,15 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
           )}
         </div>
 
-        {/* 하단 내 결과로 돌아가기 버튼 */}
+        {/* 하단 파랑새 퀴즈 시작하기 CTA 버튼 */}
         <div className="pt-2 pb-6">
           <button
             type="button"
-            onClick={onBackToResult}
-            className="w-full py-4 px-6 rounded-[16px] bg-white hover:bg-[#E8F2FF] text-[#191F28] font-extrabold text-[16px] border-[2.5px] border-[#191F28] shadow-[4px_4px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#191F28] transition-all cursor-pointer flex items-center justify-center gap-2"
+            onClick={onStartQuiz}
+            className="w-full py-4 px-6 rounded-[16px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[16px] sm:text-[17px] border-[2.5px] border-[#191F28] shadow-[4px_4px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#191F28] transition-all cursor-pointer flex items-center justify-center gap-2"
           >
-            <span>← 내 파랑새 결과 화면으로 돌아가기</span>
+            <span>파랑새 퀴즈 시작하기</span>
+            <span aria-hidden="true" className="text-[18px] leading-none">→</span>
           </button>
         </div>
       </main>
@@ -257,9 +260,9 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
               onClick={(e) => e.stopPropagation()}
             >
               {/* 상단 닫기 버튼 & 권역 배지 */}
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-[#FFE066] border-2 border-[#191F28] text-[#191F28] text-[11.5px] sm:text-[12px] font-extrabold">
-                  {selectedUniv.region} 권역 · 캠퍼스 프리패스 대상
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="px-3 py-1 rounded-full bg-[#FFE066] border-2 border-[#191F28] text-[#191F28] text-[11.5px] font-extrabold">
+                  {selectedUniv.region} · 캠퍼스 프리패스
                 </span>
                 <button
                   type="button"
@@ -271,82 +274,113 @@ export const CampusPartnerStep: React.FC<CampusPartnerStepProps> = ({
                 </button>
               </div>
 
-              {/* 모달 타이틀 */}
+              {/* 모달 타이틀 & 1줄 인증 안내 */}
               <h3
                 id="campus-modal-title"
-                className="text-[20px] sm:text-[24px] font-black text-[#191F28] tracking-[-0.035em] leading-snug break-keep mb-2"
+                className="text-[20px] sm:text-[23px] font-black text-[#191F28] tracking-[-0.035em] leading-snug break-keep mb-1"
               >
                 {selectedUniv.name}<br />
-                <span className="text-[#2558E8]">재학생 전용 3대 제휴 혜택</span>
+                <span className="text-[#2558E8]">재학생 무료 혜택 3가지</span>
               </h3>
-              <p className="text-[13px] sm:text-[14px] text-[#4E5968] font-semibold leading-relaxed break-keep mb-4">
-                모먼트로그 앱 출시 시 <strong className="text-[#191F28] font-extrabold">학교 이메일(.ac.kr) 또는 학생증 인증</strong>만으로 아래 모든 기능을 무료로 이용하실 수 있어요.
+              <p className="text-[12.5px] sm:text-[13.5px] text-[#4E5968] font-bold leading-snug break-keep mb-4">
+                학교 이메일(.ac.kr) · 학생증 인증으로 출시 시 무료 이용
               </p>
 
-              {/* 3가지 핵심 제휴 혜택 리스트 (A-1, A-2, B) */}
-              <div className="space-y-2.5 sm:space-y-3 mb-5">
-                {/* 혜택 1 (A-1) */}
-                <div className="p-4 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28]">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11.5px] font-extrabold text-[#2558E8]">
-                      혜택 01 · 프리미엄 프리패스
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#191F28] text-white text-[10.5px] font-bold">
-                      전면 무료
-                    </span>
+              {/* 3가지 핵심 제휴 혜택 가로형 카드 (왼쪽 56px 일러스트 + 오른쪽 짧은 제목 · 1줄 요약) */}
+              <div className="space-y-2.5 mb-5">
+                {/* 혜택 01 */}
+                <div className="p-3.5 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] flex items-center gap-3.5">
+                  <div className="w-14 h-14 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+                    <img
+                      src="/icons/feature-journal-ai.jpg"
+                      alt="무제한 AI 상담 및 다이어리 일러스트"
+                      className="w-full h-full object-cover block select-none"
+                    />
                   </div>
-                  <h4 className="text-[15px] sm:text-[16px] font-black text-[#191F28] mb-1 break-keep">
-                    무제한 AI 속마음 상담 & 감정 다이어리
-                  </h4>
-                  <p className="text-[12.5px] sm:text-[13.5px] text-[#333D4B] font-medium leading-relaxed break-keep">
-                    시험기간·취업 준비·인간관계 등 남에게 말 못 할 고민을 횟수 제한 없이 언제든 털어놓고 맞춤형 위로를 받을 수 있어요.
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-[11px] font-extrabold text-[#2558E8]">
+                        혜택 01
+                      </span>
+                      <span className="px-1.5 py-0.2 rounded bg-[#191F28] text-white text-[10px] font-bold">
+                        전면 무료
+                      </span>
+                    </div>
+                    <h4 className="text-[14.5px] sm:text-[15.5px] font-black text-[#191F28] leading-snug break-keep">
+                      무제한 AI 상담 & 다이어리
+                    </h4>
+                    <p className="text-[12.5px] text-[#333D4B] font-semibold leading-snug break-keep mt-0.5">
+                      고민·감정을 횟수 제한 없이 털어놓아요.
+                    </p>
+                  </div>
                 </div>
 
-                {/* 혜택 2 (A-2) */}
-                <div className="p-4 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28]">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11.5px] font-extrabold text-[#2558E8]">
-                      혜택 02 · 진로·전공 갈림길 케어
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#191F28] text-white text-[10.5px] font-bold">
-                      대학생 특화
-                    </span>
+                {/* 혜택 02 */}
+                <div className="p-3.5 rounded-[16px] bg-[#F4F8FF] border-2 border-[#191F28] flex items-center gap-3.5">
+                  <div className="w-14 h-14 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+                    <img
+                      src="/icons/feature-routine.jpg"
+                      alt="진로 전공 리포트 및 회복 루틴 일러스트"
+                      className="w-full h-full object-cover block select-none"
+                    />
                   </div>
-                  <h4 className="text-[15px] sm:text-[16px] font-black text-[#191F28] mb-1 break-keep">
-                    전공·진로 갈림길 심층 리포트 & 회복 루틴
-                  </h4>
-                  <p className="text-[12.5px] sm:text-[13.5px] text-[#333D4B] font-medium leading-relaxed break-keep">
-                    “휴학할까? 전과할까? 취업할까?” 대학생이 가장 많이 겪는 갈림길에 맞춘 심층 심리 리포트와 마음 처방 루틴을 제공해요.
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-[11px] font-extrabold text-[#2558E8]">
+                        혜택 02
+                      </span>
+                      <span className="px-1.5 py-0.2 rounded bg-[#191F28] text-white text-[10px] font-bold">
+                        대학생 특화
+                      </span>
+                    </div>
+                    <h4 className="text-[14.5px] sm:text-[15.5px] font-black text-[#191F28] leading-snug break-keep">
+                      진로·전공 리포트 & 루틴
+                    </h4>
+                    <p className="text-[12.5px] text-[#333D4B] font-semibold leading-snug break-keep mt-0.5">
+                      휴학·전과·취업 갈림길 맞춤 처방을 받아요.
+                    </p>
+                  </div>
                 </div>
 
-                {/* 혜택 3 (B) */}
-                <div className="p-4 rounded-[16px] bg-[#E8F2FF] border-2 border-[#191F28]">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11.5px] font-extrabold text-[#191F28]">
-                      혜택 03 · 우리 캠퍼스 독점 데이터
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#2558E8] text-white text-[10.5px] font-bold">
-                      캠퍼스 전용
-                    </span>
+                {/* 혜택 03 */}
+                <div className="p-3.5 rounded-[16px] bg-[#E8F2FF] border-2 border-[#191F28] flex items-center gap-3.5">
+                  <div className="w-14 h-14 rounded-[14px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+                    <img
+                      src="/icons/campus-stats.jpg"
+                      alt="우리 학교 익명 통계 및 공감 피드 일러스트"
+                      className="w-full h-full object-cover block select-none"
+                    />
                   </div>
-                  <h4 className="text-[15px] sm:text-[16px] font-black text-[#191F28] mb-1 break-keep">
-                    {selectedUniv.name} 익명 ‘갈림길 통계 & 공감 피드’
-                  </h4>
-                  <p className="text-[12.5px] sm:text-[13.5px] text-[#191F28]/85 font-semibold leading-relaxed break-keep">
-                    “우리 학교 학우들은 지금 어떤 고민을 가장 많이 할까?” 같은 학교 동기·선후배들의 실시간 갈림길 통계와 익명 공감 노트를 열람할 수 있어요.
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-[11px] font-extrabold text-[#191F28]">
+                        혜택 03
+                      </span>
+                      <span className="px-1.5 py-0.2 rounded bg-[#2558E8] text-white text-[10px] font-bold">
+                        캠퍼스 전용
+                      </span>
+                    </div>
+                    <h4 className="text-[14.5px] sm:text-[15.5px] font-black text-[#191F28] leading-snug break-keep">
+                      {selectedUniv.name} 익명 통계
+                    </h4>
+                    <p className="text-[12.5px] text-[#191F28]/85 font-semibold leading-snug break-keep mt-0.5">
+                      우리 학교 학우들의 실시간 고민을 함께 봐요.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* 하단 확인 버튼 */}
+              {/* 하단 바로 퀴즈 시작하기 CTA 버튼 */}
               <button
                 type="button"
-                onClick={() => setSelectedUniv(null)}
-                className="w-full py-3.5 px-6 rounded-[14px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[15.5px] border-2 border-[#191F28] shadow-[3px_3px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+                onClick={() => {
+                  setSelectedUniv(null);
+                  onStartQuiz();
+                }}
+                className="w-full py-3.5 px-6 rounded-[14px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[15.5px] border-2 border-[#191F28] shadow-[3px_3px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                확인했어요
+                <span>파랑새 퀴즈 시작하기</span>
+                <span aria-hidden="true" className="text-[17px] leading-none">→</span>
               </button>
             </div>
           </div>,

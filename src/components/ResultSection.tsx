@@ -3,7 +3,6 @@ import { mbtiDataMap } from '../data/mbtiData';
 
 interface ResultSectionProps {
   mbti?: string;
-  onOpenCampus?: () => void;
 }
 
 /**
@@ -144,7 +143,7 @@ const ResultBluebirdArtwork: React.FC = () => {
   );
 };
 
-export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onOpenCampus }) => {
+export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP' }) => {
   const normalizedMbti = mbti.toUpperCase();
   const data = mbtiDataMap[normalizedMbti] || mbtiDataMap['ENFP'];
 
@@ -189,7 +188,72 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
           </div>
         </div>
 
-        {/* 2. 현장 인터뷰 대화 프롬프트 카드 (소프트 스카이 블루 박스 + 레몬 옐로 소형 배지) */}
+        {/* 2. 상세 리포트 섹션 (결과 카드 바로 아래에서 성향 특징 · 위험신호 · 마음 처방 확인) */}
+        <div className="pt-2 space-y-3.5 text-left">
+          <div className="mb-4">
+            <span className="inline-block text-[12.5px] font-extrabold text-[#2558E8] mb-0.5">
+              상세 리포트 · {data.mbti}
+            </span>
+            <h2 className="text-[22px] sm:text-[26px] font-black text-[#191F28] tracking-[-0.035em]">
+              ‘{data.bluebird}’ 파랑새 한눈에 보기
+            </h2>
+          </div>
+
+          {/* 카드 1: 성향 특징 (파랑새 일러스트 + 짧은 핵심 포인트) */}
+          <div className="bg-white rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-start gap-4">
+            <ReportMiniArtwork variant="traits" />
+            <div className="flex-1 min-w-0">
+              <span className="text-[11.5px] font-extrabold text-[#2558E8] block mb-0.5">
+                01 · 성향 특징
+              </span>
+              <h3 className="text-[17px] sm:text-[18px] font-black text-[#191F28] mb-2">
+                이런 모습이 자주 보여요
+              </h3>
+              <ul className="space-y-1.5">
+                {data.traits.map((trait, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-[13.5px] sm:text-[14.5px] leading-snug">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#2558E8] flex-shrink-0" />
+                    <span className="font-semibold text-[#191F28] break-keep">{trait}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* 카드 2: 파랑새 위험신호 (갈림길 일러스트 + 1줄 핵심 문구) */}
+          <div className="bg-white rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-center gap-4">
+            <ReportMiniArtwork variant="warning" />
+            <div className="flex-1 min-w-0">
+              <span className="text-[11.5px] font-extrabold text-[#6B7684] block mb-0.5">
+                02 · 주의할 순간
+              </span>
+              <h3 className="text-[17px] sm:text-[18px] font-black text-[#191F28] mb-1">
+                파랑새 위험신호
+              </h3>
+              <p className="text-[#333D4B] font-semibold text-[13.5px] sm:text-[14.5px] leading-snug break-keep">
+                {data.warning}
+              </p>
+            </div>
+          </div>
+
+          {/* 카드 3: 지금 필요한 마음 처방 + 한마디 통합 (소프트 스카이 블루 박스 + 레몬 옐로 배지) */}
+          <div className="bg-[#E8F2FF] rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-start gap-4">
+            <ReportMiniArtwork variant="prescription" />
+            <div className="flex-1 min-w-0">
+              <span className="inline-block text-[11px] font-extrabold text-[#191F28] bg-[#FFE066] px-2.5 py-0.5 rounded-full border border-[#191F28] mb-1.5">
+                03 · 지금 필요한 마음 처방
+              </span>
+              <h3 className="text-[16px] sm:text-[17.5px] font-black text-[#191F28] leading-snug break-keep mb-1.5">
+                {data.prescription}
+              </h3>
+              <p className="text-[#333D4B] font-bold text-[13px] sm:text-[13.5px] leading-snug break-keep">
+                {data.comment}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. 현장 인터뷰 대화 프롬프트 카드 (상세 리포트 바로 아래 배치) */}
         <div className="bg-[#E8F2FF] rounded-[22px] p-5 sm:p-6 border-[2.5px] border-[#191F28] shadow-[4px_4px_0px_#191F28] text-left flex items-center justify-between gap-4">
           <div>
             <span className="inline-block text-[12px] font-extrabold text-[#191F28] bg-[#FFE066] px-2.5 py-0.5 rounded-full border border-[#191F28] mb-2">
@@ -212,18 +276,79 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
           </div>
         </div>
 
-        {/* 3. 모먼트로그 핵심 기능 2개 소개 (미니 일러스트 + 1줄 요약) */}
+      </div>
+    </section>
+  );
+};
+
+/**
+ * 파랑새 미니 일러스트 3종 (상세 리포트의 각 카드에 들어갈 시각 일러스트)
+ */
+const ReportMiniArtwork: React.FC<{ variant: 'traits' | 'warning' | 'prescription' }> = ({ variant }) => {
+  if (variant === 'traits') {
+    return (
+      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+        <img
+          src="/icons/report-traits.jpg"
+          alt="성향 특징 파랑새 일러스트"
+          className="w-full h-full object-cover block select-none"
+        />
+      </div>
+    );
+  }
+
+  if (variant === 'warning') {
+    return (
+      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+        <img
+          src="/icons/report-warning.jpg"
+          alt="파랑새 위험신호 일러스트"
+          className="w-full h-full object-cover block select-none"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
+      <img
+        src="/icons/report-prescription.jpg"
+        alt="마음 처방 파랑새 일러스트"
+        className="w-full h-full object-cover block select-none"
+      />
+    </div>
+  );
+};
+
+/**
+ * 파랑새 증후군 설명(BluebirdInfoSection) 아래의 모먼트로그 앱 핵심 기능 섹션 (커스텀 앱 아이콘 적용)
+ */
+export const ResultDetailSection: React.FC<ResultSectionProps> = () => {
+  return (
+    <section className="py-10 md:py-14 bg-[#F4F8FF] border-t-2 border-[#191F28]">
+      <div className="max-w-[600px] mx-auto px-4 sm:px-6 space-y-5">
+
+        {/* 모먼트로그 핵심 기능 2개 소개 (신규 제작 앱 아이콘 + 미니 일러스트 + 1줄 요약) */}
         <div className="bg-white rounded-[24px] p-5 sm:p-7 border-[2.5px] border-[#191F28] shadow-[6px_6px_0px_#191F28] text-left">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-[#191F28]/15">
-            <div>
-              <span className="text-[12px] font-extrabold text-[#2558E8] block mb-0.5">
-                모먼트로그 안내
-              </span>
-              <h3 className="text-[18px] sm:text-[20px] font-black text-[#191F28] tracking-[-0.03em]">
-                앞으로 만날 앱 핵심 기능
-              </h3>
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-[#191F28]/15">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] bg-white border-2 border-[#191F28] shadow-[3px_3px_0px_#191F28] flex-shrink-0 overflow-hidden">
+                <img
+                  src="/icons/momentlog-app-icon.svg"
+                  alt="모먼트로그 앱 아이콘 로고"
+                  className="w-full h-full object-cover block select-none"
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[12px] font-extrabold text-[#2558E8] block mb-0.5">
+                  모먼트로그 안내
+                </span>
+                <h3 className="text-[18px] sm:text-[20px] font-black text-[#191F28] tracking-[-0.03em] break-keep">
+                  앞으로 만날 앱 핵심 기능
+                </h3>
+              </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#E8F2FF] border-[1.5px] border-[#2558E8] text-[#2558E8] text-[11.5px] font-extrabold">
+            <span className="px-3 py-1 rounded-full bg-[#E8F2FF] border-[1.5px] border-[#2558E8] text-[#2558E8] text-[11.5px] font-extrabold flex-shrink-0">
               현재 체험 중 · 4문항 퀴즈
             </span>
           </div>
@@ -291,153 +416,6 @@ export const ResultSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP', onO
           </div>
         </div>
 
-        {/* 4. 캠퍼스 프리패스 제휴 대학 안내 배너 카드 (1줄 요약 + 버튼) */}
-        <div className="bg-white rounded-[24px] p-5 sm:p-6 border-[2.5px] border-[#191F28] shadow-[6px_6px_0px_#191F28] text-left">
-          <div className="flex items-center justify-between gap-3 mb-3.5">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FFE066] border-2 border-[#191F28] text-[#191F28] text-[11.5px] font-extrabold">
-                  캠퍼스 프리패스
-                </span>
-                <span className="text-[12px] font-extrabold text-[#2558E8]">
-                  수도권 30개 제휴 대학
-                </span>
-              </div>
-              <h3 className="text-[18px] sm:text-[20px] font-black text-[#191F28] tracking-[-0.03em] leading-snug break-keep">
-                우리 학교가 제휴 대학이라면 전면 무료!
-              </h3>
-              <p className="text-[13px] sm:text-[14px] text-[#4E5968] font-bold mt-0.5 break-keep">
-                무제한 AI 상담 · 진로 리포트 · 우리 학교 익명 통계 제공
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenCampus}
-            className="w-full py-3.5 px-5 rounded-[16px] bg-[#2558E8] hover:bg-[#1B45C4] text-white font-extrabold text-[15.5px] sm:text-[16.5px] border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#191F28] transition-all cursor-pointer flex items-center justify-center gap-2"
-          >
-            <span>우리 학교 있는지 확인하기</span>
-            <span aria-hidden="true" className="text-[18px] leading-none">→</span>
-          </button>
-        </div>
-
-      </div>
-    </section>
-  );
-};
-
-/**
- * 파랑새 미니 일러스트 3종 (상세 리포트의 각 카드에 들어갈 시각 일러스트)
- */
-const ReportMiniArtwork: React.FC<{ variant: 'traits' | 'warning' | 'prescription' }> = ({ variant }) => {
-  if (variant === 'traits') {
-    return (
-      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-        <img
-          src="/icons/report-traits.jpg"
-          alt="성향 특징 파랑새 일러스트"
-          className="w-full h-full object-cover block select-none"
-        />
-      </div>
-    );
-  }
-
-  if (variant === 'warning') {
-    return (
-      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-[#F4F8FF] border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-        <img
-          src="/icons/report-warning.jpg"
-          alt="파랑새 위험신호 일러스트"
-          className="w-full h-full object-cover block select-none"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] bg-white border-2 border-[#191F28] flex-shrink-0 overflow-hidden">
-      <img
-        src="/icons/report-prescription.jpg"
-        alt="마음 처방 파랑새 일러스트"
-        className="w-full h-full object-cover block select-none"
-      />
-    </div>
-  );
-};
-
-/**
- * 파랑새 증후군 설명(BluebirdInfoSection) 아래의 상세 리포트 섹션
- * - 긴 줄글 대신 [파랑새 미니 일러스트 + 1줄 핵심 문구] 카드 3개로 압축
- */
-export const ResultDetailSection: React.FC<ResultSectionProps> = ({ mbti = 'ENFP' }) => {
-  const normalizedMbti = mbti.toUpperCase();
-  const data = mbtiDataMap[normalizedMbti] || mbtiDataMap['ENFP'];
-
-  return (
-    <section className="py-10 md:py-14 bg-[#F4F8FF] border-t-2 border-[#191F28]">
-      <div className="max-w-[600px] mx-auto px-4 sm:px-6 space-y-3.5 text-left">
-        <div className="mb-4">
-          <span className="inline-block text-[12.5px] font-extrabold text-[#2558E8] mb-0.5">
-            상세 리포트 · {data.mbti}
-          </span>
-          <h2 className="text-[22px] sm:text-[26px] font-black text-[#191F28] tracking-[-0.035em]">
-            ‘{data.bluebird}’ 파랑새 한눈에 보기
-          </h2>
-        </div>
-
-        {/* 카드 1: 성향 특징 (파랑새 일러스트 + 짧은 핵심 포인트) */}
-        <div className="bg-white rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-start gap-4">
-          <ReportMiniArtwork variant="traits" />
-          <div className="flex-1 min-w-0">
-            <span className="text-[11.5px] font-extrabold text-[#2558E8] block mb-0.5">
-              01 · 성향 특징
-            </span>
-            <h3 className="text-[17px] sm:text-[18px] font-black text-[#191F28] mb-2">
-              이런 모습이 자주 보여요
-            </h3>
-            <ul className="space-y-1.5">
-              {data.traits.map((trait, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-[13.5px] sm:text-[14.5px] leading-snug">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#2558E8] flex-shrink-0" />
-                  <span className="font-semibold text-[#191F28] break-keep">{trait}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* 카드 2: 파랑새 위험신호 (갈림길 일러스트 + 1줄 핵심 문구) */}
-        <div className="bg-white rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-center gap-4">
-          <ReportMiniArtwork variant="warning" />
-          <div className="flex-1 min-w-0">
-            <span className="text-[11.5px] font-extrabold text-[#6B7684] block mb-0.5">
-              02 · 주의할 순간
-            </span>
-            <h3 className="text-[17px] sm:text-[18px] font-black text-[#191F28] mb-1">
-              파랑새 위험신호
-            </h3>
-            <p className="text-[#333D4B] font-semibold text-[13.5px] sm:text-[14.5px] leading-snug break-keep">
-              {data.warning}
-            </p>
-          </div>
-        </div>
-
-        {/* 카드 3: 지금 필요한 마음 처방 + 한마디 통합 (소프트 스카이 블루 박스 + 레몬 옐로 배지) */}
-        <div className="bg-[#E8F2FF] rounded-[22px] p-5 sm:p-6 border-2 border-[#191F28] shadow-[4px_4px_0px_#191F28] flex items-start gap-4">
-          <ReportMiniArtwork variant="prescription" />
-          <div className="flex-1 min-w-0">
-            <span className="inline-block text-[11px] font-extrabold text-[#191F28] bg-[#FFE066] px-2.5 py-0.5 rounded-full border border-[#191F28] mb-1.5">
-              03 · 지금 필요한 마음 처방
-            </span>
-            <h3 className="text-[16px] sm:text-[17.5px] font-black text-[#191F28] leading-snug break-keep mb-1.5">
-              {data.prescription}
-            </h3>
-            <p className="text-[#333D4B] font-bold text-[13px] sm:text-[13.5px] leading-snug break-keep">
-              {data.comment}
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
