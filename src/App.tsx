@@ -82,12 +82,17 @@ export const App: React.FC = () => {
   });
 
   const handleStart = () => {
-    setStep('q1');
+    setStep('campus');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleSelectMood = (mood: MoodOption) => {
     setUserSelections((prev) => ({ ...prev, mood }));
+    setStep('campus');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleStartQuiz = () => {
     setStep('q1');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -126,9 +131,9 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const handleBackToLanding = () => {
+  const handleBackToCampus = () => {
     setUserSelections((prev) => ({ ...prev, q1: null }));
-    setStep('landing');
+    setStep('campus');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -195,7 +200,7 @@ export const App: React.FC = () => {
           themeColor="blue"
           selectedOptionId={userSelections.q1?.id}
           onSelectOption={handleSelectQ1}
-          onBack={handleBackToLanding}
+          onBack={handleBackToCampus}
         />
       )}
       {step === 'q2' && (
@@ -231,15 +236,9 @@ export const App: React.FC = () => {
       {step === 'main' && (
         <main className="fade-enter">
           <Navbar onReset={handleReset} />
-          <ResultSection
-            mbti={userSelections.mbti}
-            onOpenCampus={() => {
-              setStep('campus');
-              window.scrollTo({ top: 0, behavior: 'instant' });
-            }}
-          />
+          <ResultSection mbti={userSelections.mbti} />
           <BluebirdInfoSection />
-          <ResultDetailSection mbti={userSelections.mbti} />
+          <ResultDetailSection />
           <StatisticsSection />
           <InstagramSection />
           <Footer onReset={handleReset} />
@@ -247,10 +246,11 @@ export const App: React.FC = () => {
       )}
       {step === 'campus' && (
         <CampusPartnerStep
-          onBackToResult={() => {
-            setStep('main');
+          onBack={() => {
+            setStep('landing');
             window.scrollTo({ top: 0, behavior: 'instant' });
           }}
+          onStartQuiz={handleStartQuiz}
         />
       )}
     </div>

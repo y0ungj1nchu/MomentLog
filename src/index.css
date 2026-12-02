@@ -5,6 +5,8 @@
 /* 토스 / 29CM 스타일: 왜곡 없는 16px 표준 스케일 & 정교한 자간 */
 html {
   font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
